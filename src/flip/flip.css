@@ -1,0 +1,193 @@
+.flip {
+  background: #171f32;
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr) auto;
+  user-select: none;
+  -webkit-user-select: none;
+  --perfect: #48e2a2;
+  --good: #ffd14d;
+  --miss: #ff604c;
+}
+.flipBar, .tour, .flipDeck, .flipBest, .flipSteps, .flipSteps > div, .flipSteps span, .flipResult {
+  display: flex; align-items: center;
+}
+.flipBar { height: 80px; gap: 15px; padding: 0 24px; position: relative; box-shadow: 0 4px 14px #14192a42; z-index: 1 }
+.flipBar h1 { font-size: 22px; letter-spacing: -.7px }
+.flip small { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .13em; font-weight: 750; color: var(--gold) }
+.flipBar h1 small { margin-top: 4px }
+.flip button { touch-action: manipulation }
+.flipIcon { background: #ffffff15; border: 1px solid #ffffff25; width: 42px; height: 42px; flex: none }
+.flipIcon:hover, .flipAlt:hover { background: #ffffff25 }
+.tour { position: absolute; left: 50%; transform: translateX(-50%); text-align: center }
+.tour div { min-width: 230px; font-size: 18px; font-weight: 700 }
+.tour small { margin-bottom: 4px }
+.tour span { color: #bbc2ce; font-weight: 550; font-size: 14px; margin-left: 6px }
+.tour button:disabled { visibility: hidden }
+.flipBest, .flipIcon:last-child { margin-left: auto }
+.flipBest { gap: 10px; font-weight: 600; color: #ccd1db; font-size: 14px }
+.flipBest b { font-size: 24px; color: var(--good) }
+.flipField {
+  position: relative; isolation: isolate; overflow: hidden;
+  background-size: cover; background-position: center 75%; background-color: #677c8c;
+}
+.flipSteps, .flipResult {
+  position: absolute; top: 4%; left: 50%; transform: translateX(-50%);
+  background: #141e32f5; border: 1px solid #ffffff55; border-radius: 16px; padding: 6px;
+  box-shadow: 0 5px 18px #14223a33; gap: 5px; white-space: nowrap;
+}
+.flipSteps > div { gap: 8px; padding: 8px 14px; border-radius: 10px; font-size: 15px; font-weight: 650; color: #c1c7cf }
+.flipSteps .current { background: #ffffff1c; color: white }
+.flipSteps span { width: 22px; height: 22px; justify-content: center; border: 1px solid #ffffff65; border-radius: 50%; font-size: 12px }
+.flipSteps .current span { background: var(--gold); color: #172032; border: 0 }
+.flipSteps svg { width: 16px; height: 16px; stroke-width: 3 }
+.flip .Perfect { --grade: var(--perfect) }
+.flip .Good { --grade: var(--good) }
+.flip .Miss { --grade: var(--miss) }
+.flipSteps small { color: var(--grade); letter-spacing: .04em }
+.flipSteps :is(.Perfect,.Good,.Miss) span { background: var(--grade); color: #161f30; border: 0 }
+.acrobat { position: absolute; height: 94%; width: 100%; left: 0; bottom: 0; overflow: visible; pointer-events: none }
+.flipInk { filter: drop-shadow(0 1.8px 0 #fff7df) drop-shadow(0 -1.8px 0 #fff7df) drop-shadow(2px 3px 3px #111a3460) }
+.flipTap, .flipTap:hover, .flipTap:active { position: absolute; inset: 0; height: 100%; width: 100%; border-radius: 0; background: transparent; transform: none; -webkit-tap-highlight-color: transparent }
+.flipTap:focus-visible { outline-offset: -4px }
+.flipMeter {
+  position: absolute; right: 9%; height: min(60%, 410px); top: 53%; transform: translateY(-50%);
+  width: clamp(35px, 4.4vw, 64px); background: var(--miss); border: 6px solid #182238; border-radius: 14px;
+  box-shadow: 0 0 0 2px #fff6d7, 0 8px 22px #13182f66;
+}
+.band { position: absolute; inset-inline: 0; background: var(--good) }
+.perfectBand { background: var(--perfect) }
+.flipCentre { position: absolute; width: 100%; border-top: 2px dashed #163a42a6 }
+.needle { position: absolute; left: -15px; right: -15px; height: 12px; transform: translateY(50%); border-radius: 4px; background: white; border: 3px solid #151e34; box-shadow: 0 2px 3px #11192e66 }
+.needle::before { content:''; position:absolute; width: 0; height: 0; left:-26px; top:-9px; border-block:12px solid transparent; border-left: 16px solid white; filter: drop-shadow(0 1px 2px #101526) }
+.flipDeck { justify-content: center; min-height: 88px; padding: 14px 20px; gap: 26px; box-shadow: 0 -4px 10px #14192a33; z-index: 1 }
+.flipHint { width: min(52vw, 390px); font-size: 16px; font-weight: 600 }
+.flipHint small { display: flex; align-items: center; gap: 6px; margin-top: 8px; color: #dae1eb; letter-spacing: .05em }
+.flipHint i { background: var(--perfect); width: 10px; height: 10px; border-radius: 3px }
+.flipHint i+i { background: var(--good); margin-left: 12px }
+.flipHint i+i+i { background: var(--miss) }
+.flipGo, .flipAlt, .flipPause button { width: 180px; height: 50px; font-size: 17px; gap: 10px; border-radius: 13px }
+.flipGo, .flipGo:hover { background: var(--grade,var(--gold)); color: #181f32; font-weight: 800 }
+.flipGo:hover:enabled { filter: brightness(1.08) }
+.flipGo:disabled { cursor: default }
+.flipAlt { border: 1px solid #ffffff60 }
+.flipResult { top: 22%; padding: 16px 26px; font-size: clamp(21px, 3vw, 34px); gap: 18px; font-weight: 850; letter-spacing: -.04em }
+.flipResult small { margin-bottom: 4px }
+.flipResult b { background: #dd3828; padding: 0 12px; border: 3px double #ffebc6; border-radius: 9px; font-size: 44px; transform: rotate(-9deg) }
+.flipPause { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; background: #0b132bbd }
+.flipPause h2 { margin: 0 0 5px; font-size: 32px }
+@media(max-width: 860px) {
+  .flipBar { padding: 0 12px; gap: 9px }
+  .flipBar h1 { font-size: 17px }
+  .flipBar h1 small, .tour span { display: none }
+  .tour div { min-width: 150px; font-size: 16px }
+  .flipSteps > div { padding: 6px 9px; font-size: 14px }
+  .flipSteps small { display: none }
+  .flipMeter { right: 6% }
+}
+@media(max-width: 640px) {
+  .flipField { background-position: 26% 75% }
+  .flipBar { height: 66px }
+  .flipBar h1, .flipBest { display: none }
+  .tour div { min-width: 135px; font-size: 15px }
+  .tour button { width: 27px }
+  .flipIcon { width: 35px; height: 35px }
+  .flipSteps { gap: 2px; padding: 4px; top: 3% }
+  .flipSteps > div { padding: 6px; gap: 5px; font-size: 12px }
+  .flipSteps span { width: 18px; height: 18px; font-size: 10px }
+  .flipHint { font-size: 13px; max-width: 230px; line-height: 1.3 }
+  .flipHint small { gap: 4px; font-size: 9px }
+  .flipHint i+i { margin-left: 3px }
+  .flipDeck { gap: 10px; padding: 12px }
+  .flipGo, .flipAlt { width: 130px; flex: none; font-size: 15px }
+  .acrobat { width: 138%; left: -24%; height: min(88%, 117vw) }
+  .flipMeter { border-width: 4px; height: 46%; right: 6% }
+  .needle { left: -9px; right: -9px }
+  .needle::before { display: none }
+  .flipResult { top: 16%; padding: 10px 18px }
+}
+@media(max-height: 580px) {
+  .flipBar { height: 50px }
+  .flipBar h1 small { display: none }
+  .flipDeck { min-height: 56px; padding: 6px }
+  .flipGo, .flipAlt { height: 40px }
+  .flipSteps { top: 2%; padding: 2px }
+  .flipSteps > div { padding: 4px 8px; font-size: 12px }
+  .flipResult { top: 24%; padding: 7px 14px; font-size: 19px }
+  .flipResult b { font-size: 31px }
+  .flipHint { font-size: 13px }
+  .flipHint small { margin-top: 3px }
+}
+
+.season, .celebrate { position: absolute; inset: 0; overflow: hidden; pointer-events: none }
+.season i, .celebrate i { position: absolute; top: -20px; width: 10px; height: 6px; background: #ffcedc; border-radius: 70% 0; animation: drift linear infinite; opacity: .85 }
+.season1 i { background: #ff7d29; border-radius: 80% 10%; height: 11px }
+.season2 i { background: white; border-radius: 50%; width: 5px; height: 5px }
+.celebrate i { border-radius: 1px; background: var(--good); animation: drift 1.75s ease-in 1 }
+.celebrate i:nth-child(3n) { background: var(--perfect) }
+.celebrate i:nth-child(3n + 1) { background: var(--miss) }
+.resting .season i { animation-play-state: paused }
+@keyframes drift {
+  0% { transform: translate(0, 0) rotate(0) }
+  40% { transform: translate(-6vw, 40dvh) rotate(260deg) }
+  100% { transform: translate(2vw, 100dvh) rotate(640deg) }
+}
+@media (prefers-reduced-motion: reduce) { .season, .celebrate { display: none } }
+
+.flipSettings { width: auto; padding: 0 14px; gap: 8px }
+.flipDialog { width: min(340px, 92vw); max-height: 92dvh; padding: 0; border: var(--line); border-radius: 18px; color: white; background: #1b2130; box-shadow: 0 16px 60px #090f2260 }
+.flipDialog::backdrop { background: #0e162ba8 }
+.flipDialog > .row { justify-content: space-between; padding: 10px 10px 10px 19px; margin: 0 }
+.flipDialog h2 { margin: 0; gap: 10px; font-size: 18px }
+.flipDialog .settings > .row { margin: 26px 0 0; gap: 12px }
+.flipDialog .settings button { width: 50%; height: 42px; font-size: 15px }
+.flipDialog .info span { color: #172132; font-size: 12px; text-transform: none; letter-spacing: normal }
+/* In front of the entire game, but taps still reach the timing controls. */
+.flyby { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: hidden }
+.arrowCue {
+  position: absolute; right: calc(9% + clamp(35px, 4.4vw, 64px) + 52px); top: 53%; transform: translateY(-50%);
+  display: grid; place-items: center; gap: 5px; padding: 10px; min-width: 106px;
+  color: #182238; background: var(--gold); border: 3px solid #182238;
+  font-size: 13px; font-weight: 800; border-radius: 15px; box-shadow: 0 4px 0 #182238;
+}
+.arrowCue svg { width: 46px; height: 46px }
+.arrowPad { display: flex; gap: 8px }
+.arrowPad button { height: 50px; width: 50px; border: 1px solid #ffffff55; background: #333e54 }
+.arrowPad button svg { width: 26px; height: 26px }
+.arrowPad button.requested { background: var(--gold); color: #171f32 }
+.arrowPad button:disabled { cursor: default; opacity: .72 }
+@media(max-width: 860px) {
+  .flipSettings { padding: 0; width: 42px }
+  .flipSettings span { display: none }
+  .arrowCue { right: 4%; top: 12%; min-width: 80px; font-size: 12px; padding: 4px 7px; gap: 0 }
+  .arrowCue svg { width: 32px; height: 32px }
+}
+@media(max-width: 640px) {
+  .flipSettings { margin-left: auto; width: 35px }
+  .arrowPad { gap: 4px }
+  .arrowPad button { width: clamp(38px, 11vw, 48px); height: 48px }
+  .arrowCue { top: 18%; right: 3% }
+}
+@media(max-height: 530px) {
+  .arrowCue { right: calc(7% + 70px); top: 53% }
+  .arrowPad button { height: 40px }
+}
+
+.flipToggle { cursor: pointer; justify-content: space-between; min-height: 40px; border-top: var(--line) }
+.flipToggle input { margin: 0; accent-color: var(--gold); cursor: pointer; width: 18px; height: 18px }
+.flipDialog .flipToggle + .row { margin-top: 10px }
+.decoyMeter {
+  pointer-events: none; right: calc(9% + clamp(35px, 4.4vw, 64px) + 192px);
+  transform-origin: 50% -10%;
+}
+.decoyMeter svg {
+  position: absolute; width: clamp(110px, 11vw, 160px); left: 50%; bottom: 100%;
+  transform: translateX(-50%); overflow: visible;
+}
+.selfie {
+  position: absolute; bottom: -1%; right: 0; width: min(112vw, 142dvh);
+  z-index: 2; pointer-events: none; transform-origin: 50% 100%;
+}
+.selfie .fanHead { animation: none }
+@media(max-width: 860px) { .decoyMeter { right: calc(6% + 100px) } }
+@media(max-height: 530px) { .decoyMeter { right: calc(7% + 183px) } }
+@media(prefers-reduced-motion: reduce) { .phoneFlash { display: none } }

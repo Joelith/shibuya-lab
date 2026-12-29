@@ -1,0 +1,62 @@
+.mk { display:grid; place-items:center; background:#121c35; font-family:"Helvetica Neue",Arial,sans-serif; color:#15213b }
+.mk-stage { width:min(100vw,177.77778dvh); position:relative }
+.mk-stage canvas { width:100%; height:auto }
+.mk-overlay { position:absolute; inset:0; overflow:auto; display:flex; padding:64px 4vw 32px; background:#12193099; backdrop-filter:blur(5px) }
+.mk-intro { background:linear-gradient(#19244752,#192447ad),url(./kyoto.webp) center/cover }
+.mk-tools { position:absolute; top:14px; left:18px; display:flex; gap:8px }
+.mk-pause { position:absolute; top:3%; right:2%; width:5%; height:8%; padding:.7% }
+.mk-tools button,.mk-pause { background:#121c35; color:white; border:2px solid #fff9; border-radius:12px }
+.mk-tools button:hover,.mk-pause:hover { background:#324461 }
+.mk-panel { margin:auto; background:#fff8e8; border:5px solid #151f38; border-radius:24px; box-shadow:0 9px #121c35,0 24px 70px #0a101a55; width:min(100%,520px); overflow:hidden; flex-shrink:0 }
+.mk-hero { width:min(100%,1060px); display:grid; grid-template-columns:1fr 1.08fr }
+.mk-art { background:url(../covers/monkey.webp) center/cover; position:relative; border-right:5px solid #151f38 }
+.mk-art span { position:absolute; bottom:22px; left:22px; padding:10px; writing-mode:vertical-rl; background:#c93320; color:white; font:bold 30px serif; letter-spacing:5px; border:3px solid white; transform:rotate(-7deg) }
+.mk-body,.mk-settings { padding:clamp(20px,3vw,40px) }
+.mk-panel h1 { font-size:clamp(38px,4.45vw,65px); line-height:.98; letter-spacing:-.065em; font-weight:1000; font-style:italic; margin:10px 0 22px }
+.mk-panel h1 em { color:#d4311c }
+.mk-place { font-size:12px; letter-spacing:.14em; font-weight:900; color:#ad321f }
+.mk-panel button { color:#17223a; font-weight:800; width:auto; gap:7px; padding:0 14px }
+.mk-panel button:hover { background:#e5decd }
+.mk-modes,.mk-actions,.mk-bar,.mk-stats { display:flex; align-items:center; gap:8px }
+.mk-modes { padding:4px; background:#ede5d3; border-radius:14px }
+.mk-modes button { flex:1; white-space:nowrap }
+.mk-modes [aria-pressed=true] { background:#142039; color:white; box-shadow:0 2px 3px #14203929 }
+.mk-panel p { font-size:16px; line-height:1.42; font-weight:500; margin:16px 0 }
+.mk-panel .mk-hint,.mk-settings p { color:#535768; font-size:14px }
+.mk-guide { display:grid; gap:9px; padding:15px 16px; border-radius:14px; background:#15213b; color:white }
+.mk-guide>div { display:grid; align-items:center; grid-template-columns:36px 1.3fr 1fr; text-align:center; gap:6px }
+.mk-guide>div:first-child:before { content:'' }
+.mk-guide span { font-size:12px; font-weight:700; color:#d1d8e8 }
+.mk-guide kbd { background:#31405c; border-bottom:2px solid #728098; border-radius:6px; font:700 14px/30px Arial }
+.mk-guide b,.mk-stats div { color:#37dfff }
+.mk-guide>div:last-child b,.mk-stats div:last-child { color:#ff729f }
+.mk-actions { margin-top:23px }
+.mk-actions button { height:51px; font-size:16px; border:2px solid #15213b; box-shadow:0 3px #15213b }
+.mk-actions .mk-go { flex:1; background:#ffd33d; font-size:19px }
+.mk-actions .mk-go:hover { background:#ffbf24 }
+.mk-settings { width:min(100%,700px); --gold:#cf371f }
+.mk-bar { justify-content:space-between }
+.mk-bar h1 { font-size:36px }
+.mk-sliders { display:grid; grid-template-columns:1fr 1fr; gap:24px 32px; margin:24px 0 }
+.mk-sliders label { display:grid; grid-template-columns:1fr auto; font-weight:700; font-size:14px }
+.mk-sliders input { grid-column:span 2; background:#d2c8b2 }
+.mk-sliders b { color:#ae311b }
+.mk-check { font-size:16px; font-weight:700 }
+.mk-check input { width:19px; height:19px; accent-color:#ce381e }
+.mk-stats div { flex:1; padding:18px 6px; background:#15213b; text-align:center; border-radius:12px; line-height:1.65; font-weight:600; font-size:14px }
+.mk-stats strong { display:block; font-size:34px; color:white }
+@media(max-width:900px){
+  .mk-hero { width:min(100%,510px); display:block }
+  .mk-art { height:130px; border:0; border-bottom:4px solid #15213b }
+  .mk-art span { font-size:18px; padding:4px }
+}
+@media(max-width:540px){
+  .mk-body,.mk-settings { padding:15px }
+  .mk-guide { padding:10px 5px }
+  .mk-guide kbd { font-size:11px }
+  .mk-panel button { padding:0 6px; font-size:13px }
+  .mk-sliders { grid-template-columns:1fr }
+}
+.mk-tools button[aria-pressed=true] { color:#ffdb61 }
+.mk-tools button[aria-pressed=false] { position:relative; color:#bdc2cf }
+.mk-tools button[aria-pressed=false]::after { content:''; position:absolute; width:24px; height:2px; transform:rotate(45deg); background:white; box-shadow:0 0 0 2px #121c35 }

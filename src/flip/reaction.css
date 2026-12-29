@@ -1,0 +1,68 @@
+.flipReaction { position: absolute; inset: 0; pointer-events: none; container-type: size; overflow: hidden }
+.sunLines {
+  position: absolute; inset: -15%;
+  background: repeating-conic-gradient(from 5deg, #ffea70aa 0 2deg, transparent 2deg 6deg, #fff9d4ad 6deg 7deg, transparent 7deg 12deg);
+  mask-image: radial-gradient(ellipse, transparent 36%, black 74%);
+  animation: fanRays 1.65s ease-out both;
+}
+.fanSprite {
+  --wait: .1s;
+  --tilt: -7deg;
+  --size: min(22cqw, 46cqh);
+  width: var(--size);
+  position: absolute; bottom: -5%;
+  transform-origin: bottom center;
+  animation: fanPop .55s cubic-bezier(.23,1,.3,1.4) var(--wait) backwards;
+}
+.fanSprite svg {
+  width: 100%; display: block; overflow: visible;
+  filter: drop-shadow(0 -3px 0 #fff8e9) drop-shadow(2px 3px 3px #23183155);
+  animation: fanBounce .49s ease-in-out var(--wait) 5;
+}
+.fanSprite.bow { left: 12%; bottom: -1% }
+.fanSprite.hat { right: 12%; bottom: -1%; --wait: .26s; --tilt: 8deg }
+.fanSprite.cap { left: -4%; --wait: .38s; --size: min(24cqw, 49cqh) }
+.fanSprite.glasses { right: -4%; --wait: .54s; --tilt: 7deg; --size: min(24cqw, 49cqh) }
+.fanSprite.tears { right: 2%; --size: min(35cqw, 55cqh); --tilt: 14deg }
+.fanSprite.tears svg { animation: sob .24s ease-in-out .4s 9 }
+.fanSprite span {
+  position: absolute; bottom: 105%; left: 50%; z-index: 1;
+  font-size: clamp(12px, min(2.2cqw, 4.7cqh), 36px); font-weight: 950;
+  text-align: center; white-space: nowrap; color: #bd2029;
+  background: #fffef5; padding: .34em .7em;
+  border: .12em solid #201b35; border-radius: 50%;
+  box-shadow: 0 .12em 0 #201b35;
+  transform: translateX(-50%) rotate(var(--tilt));
+  animation: shout .28s ease-out calc(var(--wait) + .18s) backwards;
+}
+.fanSprite span::after {
+  position: absolute; content: ''; bottom: -.27em; left: 48%;
+  width: .45em; height: .45em; background: #fffef5;
+  border: solid #201b35; border-width: 0 .12em .12em 0; transform: rotate(45deg);
+}
+.tears span { color: #5140a2 }
+.fanHead, .fanArm { transform-box: fill-box; transform-origin: 50% 100% }
+.fanHead { animation: fanNod .5s ease-in-out var(--wait) 5 alternate }
+.fanArm { animation: fanWave .28s ease-in-out var(--wait) 9 alternate }
+.snapLight { opacity: 0; transform-origin: 0 0; animation: snap .96s ease-out .84s 2 }
+.glasses .snapLight { animation-delay: 1.32s }
+.tearDrop { animation: tearFall .54s ease-in .48s infinite both }
+@keyframes fanRays { from { transform: scale(1.5) rotate(-12deg) } 40% { opacity: 1 } to { opacity: .45; transform: scale(1) rotate(3deg) } }
+@keyframes fanPop { from { transform: translateY(160%) rotate(var(--tilt)) } to { transform: none } }
+@keyframes fanNod { from { transform: rotate(-6deg) } to { transform: rotate(6deg) } }
+@keyframes fanWave { from { transform: rotate(-12deg) } to { transform: rotate(18deg) translateY(-10%) } }
+@keyframes fanBounce { 50% { transform: translateY(-7%) } }
+@keyframes snap { 0%, 30%, 100% { opacity: 0; transform: scale(.15) } 6% { opacity: 1; transform: scale(1) } 18% { opacity: .25; transform: scale(1.12) } }
+@keyframes shout { from { opacity: 0; transform: translateX(-50%) scale(.1) } }
+@keyframes sob { 50% { transform: rotate(-2deg) translateY(3%) } }
+@keyframes tearFall { 0% { transform: translateY(0); opacity: 0 } 15% { opacity: 1 } 100% { transform: translateY(53px); opacity: 0 } }
+@media (max-aspect-ratio: 1/1) {
+  .fanSprite.bow, .fanSprite.hat { --size: 29cqw; bottom: 6% }
+  .fanSprite.bow { left: 2% }
+  .fanSprite.hat { right: 2% }
+  .fanSprite.cap, .fanSprite.glasses { --size: 26cqw; bottom: -2% }
+  .fanSprite.tears { --size: 46cqw; right: 1%; bottom: 0 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flipReaction *, .flipReaction .fanSprite svg { animation: none }
+}

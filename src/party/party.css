@@ -1,0 +1,111 @@
+.pt { color-scheme:light; --paper:#fffef9; --navy:#18253e; --line:1px solid #20324a24 }
+.pt button { width:auto; gap:8px; padding:0 10px }
+.pt button:hover { background:#1822380c }
+.pt .mast { height:68px; display:grid; grid-template-columns:1fr auto 1fr; padding:0 3vw }
+.pt .mast button { justify-self:start }
+.pt .mast button:last-child { justify-self:end }
+.pt-brand, .pt-heading, .pt-sign p, .pt-station, .pt-outcome, .pt-confirm { display:flex; align-items:center; gap:10px }
+.pt-brand { font-weight:900; font-size:21px; letter-spacing:-.7px }
+.pt-brand svg, .pt-heading>svg { color:var(--red) }
+.pt-grid { display:grid; width:min(93%,1200px); margin:clamp(20px,4vh,54px) auto 50px; grid-template-columns:1.15fr 1fr; gap:clamp(18px,2.4vw,36px); align-items:start }
+.pt-poster,.pt-route,.pt-card,.pt-award { border-radius:22px; box-shadow:0 2px 1px #18223814,0 14px 36px #1822380c; overflow:hidden; border:var(--line); background:var(--paper) }
+.pt-poster,.pt-route { position:relative; background:#a0deea }
+.pt-poster { align-self:center }
+.pt-map { display:block; width:100%; height:auto }
+.pt-train { filter:drop-shadow(0 4px 1px #25345535) }
+.pt-sign { position:absolute; left:6%; top:34%; transform:rotate(-6deg); color:var(--navy) }
+.pt-sign h1 { font-size:clamp(30px,4vw,54px); font-weight:1000; font-style:italic; letter-spacing:-.075em; text-shadow:2px 3px var(--paper) }
+.pt-sign small,.pt-ticket small,.pt-award small { display:block; font-weight:800; text-transform:uppercase; letter-spacing:.075em }
+.pt-sign small { font-size:clamp(9px,1vw,13px); margin-left:6px }
+.pt-sign p { margin:4px 0; font-size:clamp(11px,1.25vw,17px); font-weight:700 }
+.pt-sign p svg { width:1.2em }
+.pt-card { padding:clamp(18px,2vw,30px) }
+.pt-heading,.pt-outcome { justify-content:space-between }
+.pt h2 { font-size:clamp(20px,2vw,26px); margin:0; font-weight:800; letter-spacing:-.045em }
+.pt-setup h2 { font-size:34px }
+.pt-setup .pt-heading button { color:#ba3021; padding-right:2px }
+.pt-setup>.pt-heading:first-child svg { width:33px; height:33px }
+.pt-fields,.pt-roster { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+.pt-fields { margin:22px 0 0 }
+.pt-fields label { display:grid; font-size:14px; font-weight:700 }
+.pt-fields select,.pt-roster label { border:1px solid #23324839; border-radius:10px; padding:0 12px; height:48px; color:inherit; background:#faf9f3; font-size:17px; font-weight:600; width:100%; min-width:0 }
+.pt-fields select { cursor:pointer }
+.pt-roster { margin:6px 0 18px }
+.pt-roster span { font-size:25px }
+.pt-roster input { color:inherit; background:none; font:inherit; border:0; padding:0; min-width:0; width:100%; height:100%; outline:none }
+.pt-roster label:focus-within { border-color:#d43a27; box-shadow:0 0 0 2px #d43a271f }
+.pt-check { font-size:14px; font-weight:650; cursor:pointer }
+.pt-check input { margin:0; accent-color:var(--red); width:17px; height:17px }
+.pt-card p { line-height:1.5; color:#515c70; font-size:15px }
+.pt [role=alert] { color:#b52b1c; text-align:center }
+.pt .pt-go { background:#d93421; color:white; font-size:17px; font-weight:750; width:100%; height:50px; border-radius:12px }
+.pt .pt-go:hover { background:#bf2d1e }
+.pt .pt-go:disabled { opacity:.5; cursor:default }
+.pt-left { position:sticky; top:16px }
+.pt-station { padding:16px 22px; color:white; background:var(--navy) }
+.pt-station svg,.pt-station span { color:#ffcd55 }
+.pt-station b { font-size:clamp(18px,2vw,27px); letter-spacing:-.04em }
+.pt-station small { margin-left:auto; font-weight:700; white-space:nowrap }
+.pt-right { display:grid; gap:16px; min-width:0 }
+.pt-games,.pt-board { padding:20px 23px }
+.pt-heading small { font-size:14px; color:#525d6e; font-weight:600 }
+.pt-ticket { padding:14px 0; border-top:var(--line) }
+.pt-ticket:last-child { padding-bottom:0 }
+.pt-heading+.pt-ticket { border-top:none }
+.pt-pair { display:flex; gap:14px; align-items:center; overflow-wrap:anywhere }
+.pt-pair img { width:72px; height:53px; border-radius:9px; object-fit:cover }
+.pt-now img { width:88px; height:68px }
+.pt-pair strong { font-size:17px; letter-spacing:-.025em }
+.pt-pair i { color:#717b89; font-size:14px; font-style:normal }
+.pt-pair small { color:#b93220; font-size:11px; margin-bottom:5px }
+.pt-now p { margin:10px 0 14px; font-size:14px }
+.pt-outcome { padding:7px 12px; background:#edf5ed; color:#216147; border-radius:8px; margin-top:8px; font-size:14px }
+.pt-row { display:grid; grid-template-columns:24px 1fr 54px 44px 38px; text-align:right; padding:7px 10px; align-items:center; font-size:14px }
+.pt-row:first-of-type { margin-top:12px }
+.pt-row:nth-child(2) { color:#566174; font-size:12px; font-weight:700; padding-top:14px }
+.pt-row>:nth-child(-n+2) { text-align:left }
+.pt-row b { display:flex; align-items:center; gap:8px; overflow-wrap:anywhere; min-width:0; font-size:16px }
+.pt-row b span { font-size:22px }
+.pt-row strong { font-size:18px }
+.pt-lead { background:#fff0b8; border-radius:8px }
+.pt-award { background:repeating-conic-gradient(from 0deg at 50% 65%,#fff0ba 0deg 10deg,#ffe699 10deg 20deg); padding:24px; text-align:center; overflow-wrap:anywhere }
+.pt-award h1 { font-size:clamp(32px,3vw,44px); letter-spacing:-.05em; margin:10px 0 }
+.pt-award svg { width:56px; height:56px; stroke-width:1.6; margin-bottom:6px }
+.pt-confirm { justify-content:center; padding:10px; background:#fff0ba; font-size:14px }
+.pt-confirm button { flex-shrink:0 }
+.pt .pt-skip { margin:10px auto }
+.pt summary { font-weight:700; cursor:pointer }
+@media (prefers-reduced-motion:no-preference) {
+  .pt-award svg { animation:pt-winner .8s ease both }
+  @keyframes pt-winner { 0% { transform:translateY(-40px) rotate(-20deg) } 65% { transform:scale(1.2) rotate(10deg) } }
+}
+@media(max-width:900px) {
+  .pt-grid { width:min(94%,575px); grid-template-columns:1fr; gap:16px }
+  .pt-left { position:static }
+  .pt-sign h1 { font-size:min(8vw,48px) }
+  .pt-sign p { font-size:min(3.4vw,16px) }
+  .pt-sign small { font-size:min(2.4vw,12px) }
+}
+@media(max-width:540px) {
+  .pt .mast { height:56px; padding:0 6px }
+  .pt .mast button { font-size:12px; gap:4px; padding:0 4px }
+  .pt-brand { font-size:16px; gap:4px }
+  .pt-brand svg { display:none }
+  .pt-grid { margin-top:12px }
+  .pt-card { padding:15px }
+  .pt-roster { gap:8px }
+  .pt-roster label { padding:0 6px; gap:5px; font-size:16px }
+  .pt-station { padding:10px 12px; gap:6px }
+  .pt-station span { display:none }
+  .pt-row { padding:6px 4px; grid-template-columns:21px 1fr 47px 38px 28px }
+  .pt-row b { font-size:14px; gap:5px }
+  .pt-pair { gap:10px }
+  .pt-pair img { width:66px; height:56px }
+  .pt-pair strong { font-size:16px }
+  .pt-heading small { text-align:right }
+}
+
+.pt .pt-all { color:#b52b1c; height:auto; padding:0; margin:14px 0 0; font-size:14px }
+.pt .pt-all:hover { text-decoration:underline; background:transparent }
+.pt-confirm { flex-wrap:wrap }
+.pt-confirm button { background:#fff9; border:var(--line) }

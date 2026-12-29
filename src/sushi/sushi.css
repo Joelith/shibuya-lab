@@ -1,0 +1,352 @@
+.ssGame {
+  --ink: #191e36;
+  --paper: #fff6db;
+  --gold: #ffcc47;
+  --rail: clamp(9px, 1.9dvh, 20px);
+  --dish: min(calc(var(--slot)*.94), 21dvh);
+  --pattern: radial-gradient(circle at 50% 100%, #fff0 24%,#fff1 25% 29%,#fff0 30% 46%,#fff1 47% 51%,#fff0 52% 69%,#fff1 70% 74%,#fff0 75%) 0 0 / 54px 27px;
+  display:grid;
+  grid-template-rows: clamp(60px, 9dvh, 90px) 1fr 30dvh 1fr clamp(65px, 10dvh, 96px);
+  overflow:hidden;
+  font-family: "Avenir Next", "Trebuchet MS", system-ui, sans-serif;
+  font-weight: 700;
+  background: #eaa258;
+  color: var(--paper);
+  user-select:none;
+  isolation:isolate;
+}
+.ssP0 { --team: #ef3935; --shade: #a11a31; --bright: #ff7462; --dir: -1 }
+.ssP1 { --team: #008f97; --shade: #005578; --bright: #49efd9; --dir: 1 }
+.ssGame button { touch-action:none; font-weight:800; gap: 8px }
+.ssGame button:disabled { cursor:default }
+.ssTop,.ssFoot {
+  position:relative; z-index:3; display:flex; align-items:center; justify-content:space-between;
+  padding:0 2.4vw; gap: 14px; background:var(--pattern),var(--ink);
+  border-bottom:4px solid #d89539;
+  box-shadow:0 2px #503024, 0 7px 12px #64281360, inset 0 -3px #0e172a;
+}
+.ssTop > button,.ssActions button:not(.ssPrimary) {
+  background:#ffffff0f; border:1px solid #ffffff40; width:auto; padding:0 14px;
+  height:42px; color:white;
+}
+.ssTop > button:hover,.ssActions button:hover { background-color:#ffffff27 }
+.ssTop > button:first-child,.ssTop > button:not(.ssAdjust) { width:42px; padding:0 }
+.ssTop h1 { margin-right:auto; font-size:clamp(20px,2vw,35px); letter-spacing:-.055em; font-weight:900 }
+.ssTop h1 span { font-size:.65em; letter-spacing:.08em; color:var(--gold); margin-left:.4em }
+.ssTime {
+  display:flex; align-items:center; justify-content:center; gap:.24em;
+  position:absolute; left:50%; transform:translateX(-50%);
+  font: 900 clamp(24px,4.6dvh,50px)/1 "Avenir Next",system-ui,sans-serif;
+  color:white; letter-spacing:-.035em; font-variant-numeric:tabular-nums;
+}
+.ssTime svg { color:var(--gold); width:.78em; height:.78em; stroke-width:2.6 }
+.ssUrgent,.ssUrgent svg { color:#ff7664 }
+.ssFoot { border-bottom:0; border-top:4px solid #d89539; box-shadow:0 -2px #553125,0 -6px 12px #61281960 }
+.ssRules,.ssRules span,.ssFoot strong,.ssActions { display:flex; align-items:center }
+.ssRules { gap:2vw; font-size:clamp(12px,1.16vw,21px) }
+.ssRules span,.ssFoot strong { gap:.35em }
+.ssRules b { font-weight:900 }
+.ssRules svg,.ssFoot strong svg { width:1.32em;height:1.32em;stroke-width:3 }
+.ssRules span:first-child svg,.ssRules span:first-child b { color:#65edd9 }
+.ssRules span:nth-child(2) svg,.ssRules span:nth-child(3) svg,.ssRules span:nth-child(2) b,.ssRules span:nth-child(3) b { color:#ff8b78 }
+.ssRules span:last-child,.ssFoot strong span { color:var(--gold) }
+.ssPrimary,.ssPrimary:hover {
+  background:var(--gold); color:var(--ink); width:auto; padding:0 1.3em;
+  height:clamp(38px,6dvh,56px); margin-bottom:3px;
+  border-radius:12px; font-size:clamp(15px,1.3vw,21px); box-shadow:inset 0 2px 0 #fff5ad,0 4px #c27321;
+}
+.ssPrimary:hover { background:#ffe47a }
+.ssPrimary kbd { font:700 12px system-ui; border:1.5px solid #54351a80; padding:2px 7px; border-radius:5px }
+.ssCounter {
+  display:grid; grid-template-columns:21% minmax(0,1fr) 16%; padding:0 2.6vw; align-items:center;
+  background:linear-gradient(90deg,#9a471e44,transparent 27% 76%,#9a471e44),url('./grain.svg'),linear-gradient(#eeb068,#ffd185 45%,#f3ad5e);
+  position:relative; min-height:0;
+}
+.ssCounter.ssP1 { background-position:0,190px 8px,0 }
+.ssScore {
+  position:relative; width:94%; height:min(14dvh,9vw); background:var(--ink);
+  display:flex; align-items:center; border-radius:100px 22px 22px 100px;
+  border:3px solid var(--ink); box-shadow:0 4px #7c431f55, inset 0 0 0 2px var(--team);
+}
+.ssPortrait {
+  flex:none; width:58%; aspect-ratio:1; margin-left:-4%; border:4px solid var(--ink);
+  background:repeating-conic-gradient(from 10deg,#fff2 0 12deg,transparent 13deg 26deg),var(--team);
+  border-radius:50%; overflow:hidden; box-shadow:0 3px #6b39244d, inset 0 0 0 3px #fff5d7;
+}
+.ssDiner { width:100%; display:block }
+.ssPortrait .ssDiner { margin-top:6% }
+.ssPoints { flex:1; text-align:center; padding-right:4%; line-height:1; font-size:min(1.15vw,1.85dvh) }
+.ssPoints b { display:block; color:var(--bright); font-weight:900; text-transform:uppercase; letter-spacing:.025em }
+.ssPoints strong { display:block; font-size:2.5em; font-weight:900; line-height:1.15; letter-spacing:-.06em }
+.ssPoints small { font-size:.68em; letter-spacing:.18em; color:#cdd2e1 }
+.ssTickets { display:flex; gap:clamp(5px,1vw,18px); justify-content:center; align-items:center; min-width:0 }
+.ssTicket {
+  position:relative; flex:0 1 min(11vw,17dvh); min-width:0;
+  background:linear-gradient(#fff,#fff7dd); color:var(--ink);
+  padding:1.5% 1% 1%; border:clamp(2px,.22vw,4px) solid #392032; border-radius:11%;
+  box-shadow:0 4px #a6532e, 0 7px 9px #773d2538;
+  animation:ssDeal .3s both;
+}
+.ssTicket::before {
+  position:absolute; content:""; height:8%; width:28%; left:36%; top:-4%; border-radius:20px;
+  border:2px solid var(--ink); background:var(--team); box-shadow:inset 0 2px #fff5,0 2px #48232e24;
+}
+.ssFood { width:100%; display:block; overflow:visible }
+.ssPatience { display:flex; align-items:center; gap:7%; margin-top:3%; padding-top:7%;
+  border-top:2px dashed #dfcda9; font-size:clamp(11px,min(1.15vw,2dvh),22px); line-height:1; font-weight:900 }
+.ssPatience div { flex:1; border-radius:9px; height:.55em; background:#ddd2bc; overflow:hidden }
+.ssPatience i { display:block; background:var(--team); height:100%; transform-origin:left; border-radius:10px }
+.ssRush { background:#fff0ca; border-color:#e72a2a; animation:ssWarn .4s infinite alternate }
+.ssRush .ssPatience { color:#d02b21 }
+.ssRush .ssPatience i { background:#f32e25 }
+.ssPad { justify-self:end; display:grid; gap:clamp(8px,1.5dvh,20px); color:#41202a;
+  font-size:clamp(13px,1.22vw,22px); font-weight:900 }
+.ssPad > div { display:flex; gap:.35em; align-items:center }
+.ssPad span { margin-left:.18em }
+.ssPad button {
+  --key:clamp(33px,min(3.5vw,5.8dvh),64px);
+  width:var(--key); height:var(--key); font-size:1.22em; font-weight:900;
+  border:2.5px solid var(--ink); background:var(--paper); color:var(--ink);
+  box-shadow:0 3px var(--ink),inset 0 -4px #e5c697; border-radius:.5em;
+}
+.ssPad > div:last-child button {
+  width:calc(2 * var(--key) + .29em); background:var(--team); color:white;
+  box-shadow:0 3px var(--ink), inset 0 -4px var(--shade);
+}
+.ssPad button svg { width:1.1em; height:1.1em; stroke-width:3 }
+.ssPad button:enabled:active { box-shadow:0 1px var(--ink); transform:translateY(2px) }
+.ssBelt {
+  position:relative; isolation:isolate; background:#2e3647;
+  box-shadow:0 6px 10px #702d1f66,0 -5px 9px #702d1f55;
+  z-index:1; pointer-events:none;
+}
+.ssBelt::before,.ssBelt::after {
+  position:absolute; height:var(--rail); content:""; left:0; width:100%; top:0; z-index:1;
+  background:radial-gradient(circle,#ffc972 1px,#6d4128 2px,transparent 3px) center / 9vw 100%,
+    linear-gradient(#693521 0 10%,#ffe298 10% 23%,#cb813c 25%,#eeae58 68%,#ffdf85 70% 80%,#573021 80%);
+  box-shadow:0 4px 6px #14132270;
+}
+.ssBelt::after { bottom:0; top:auto; transform:rotate(180deg) }
+.ssTreads {
+  position:absolute; inset:0 0 0 -25%; z-index:-1;
+  background:linear-gradient(#090e21aa,transparent 34% 63%,#090e21bb),
+    repeating-linear-gradient(90deg,#171c2a 0 3px,#616e84 3px 6px,#465166 7px,#343e52 calc(var(--slot)*.5));
+}
+.ssPlate,.ssAim,.ssLift {
+  position:absolute; width:var(--dish); aspect-ratio:1; top:50%; transform:translate(-50%,-50%);
+}
+.ssDish { position:absolute; width:100%; left:0; top:32%; filter:drop-shadow(0 5px 2px #10132988) }
+.ssPlate .ssFood { position:absolute; width:80%; left:10%; bottom:26%; animation:ssDeal .28s both }
+.ssGold { filter:drop-shadow(0 0 10px #ffc01c) }
+.ssGold span,.ssGold::before,.ssGold::after {
+  content:'✦'; position:absolute; top:0; right:0; font-size:calc(var(--dish)*.33); color:var(--gold);
+  text-shadow:0 0 8px #fff; animation:ssTwinkle .45s alternate infinite;
+}
+.ssGold::before { left:0; top:36%; animation-delay:-.25s }
+.ssGold::after { top:55%; right:8%; color:white; animation-delay:-.15s }
+.ssAim { height:100%; top:0; transform:translateX(-50%); z-index:2 }
+.ssP1 .ssAim { transform:translateX(-50%) rotate(180deg) }
+.ssAim::before {
+  content:""; position:absolute; left:-2%; width:104%; box-sizing:border-box;
+  top:calc(50% - var(--dish)*.5); height:calc(var(--dish)*.48);
+  border:clamp(3px,.4vw,7px) solid var(--team); border-bottom:0;
+  border-radius:30% 30% 0 0; filter:drop-shadow(0 0 2px white);
+  mask-image:linear-gradient(black 64%, transparent);
+}
+.ssAim b {
+  position:absolute; top:0; left:50%; padding:.28em .62em; color:white; background:var(--team);
+  border:2px solid var(--ink); border-radius:.6em; line-height:1; font-weight:900;
+  font-size:clamp(12px,min(1.35vw,2.2dvh),26px); box-shadow:inset 0 2px #fff5,0 2px #15243666;
+  transform:translate(-50%,-40%);
+}
+.ssP1 .ssAim b { transform:translate(-50%,-40%) rotate(180deg) }
+.ssSticks { position:absolute; width:100%; height:calc(50% - var(--dish)*.22); transform-origin:50% 0; animation:ssSnap .28s ease-out }
+.ssSticks i {
+  position:absolute; top:0; height:100%; left:40%; width:clamp(6px,.75vw,14px);
+  background:linear-gradient(var(--team) 30%,#ffe395 30% 37%,var(--team) 37% 48%,#ffcc6d 48%);
+  border:2px solid #262038; border-radius:4px 4px 50% 50%; transform:rotate(-10deg); transform-origin:bottom;
+}
+.ssSticks i+i { left:auto; right:40%; transform:rotate(10deg) }
+.ssLift { z-index:3; animation:ssGrab .46s ease-in both }
+.ssPop {
+  position:absolute; inset:-40% -4%; z-index:2; display:flex; align-items:center;
+  pointer-events:none; animation:ssPop 1.15s both; --burst:#ffcb37;
+}
+.ssSad { --burst:#339ced }
+.ssScore:has(.ssPop) .ssPortrait .ssDiner { visibility:hidden }
+.ssRays {
+  position:absolute; width:106%; aspect-ratio:1; z-index:-1; left:-4%;
+  background:repeating-conic-gradient(var(--burst) 0 8deg,#fff7b9 8deg 14deg);
+  mask-image:radial-gradient(ellipse,black 34%,transparent 69%); animation:ssSpin 7s linear infinite;
+}
+.ssPop .ssDiner { width:68%; filter:drop-shadow(0 0 3px white); animation:ssJump .28s infinite alternate }
+.ssSad .ssDiner { animation:ssSob .14s infinite alternate }
+.ssTear { animation:ssDrop .36s infinite }
+.ssBubble {
+  position:absolute; right:0; width:48%; background:#fffdf0; text-align:center; border:3px solid var(--ink);
+  border-radius:34% 24%; padding:5% 0; box-shadow:0 4px var(--ink); color:var(--ink); transform:rotate(7deg);
+  line-height:1.15; font-size:min(1.12vw,1.7dvh); font-weight:900;
+}
+.ssBubble b,.ssBubble strong { display:block; font-size:1.42em }
+.ssBubble strong { font-size:2.1em; color:#008570 }
+.ssSad .ssBubble strong { color:#e62e2e }
+.ssPop i { position:absolute; left:36%; top:50%; color:#ff3f68; font-size:2.4vw;
+  font-style:normal; font-weight:900; text-shadow:0 0 4px white; animation:ssSpray .92s both }
+.ssPop i:nth-child(odd) { color:#fff277 }
+.ssPop.ssSad i { color:#75dfff }
+.ssDialog,.ssResult {
+  background:var(--ink); color:#fff9ea; border:2px solid #ffffff36; border-radius:23px;
+  box-shadow:0 12px 44px #0e162b66; padding:0; width:min(94vw,392px); max-height:95dvh; overflow:auto;
+}
+.ssDialog::backdrop,.ssCurtain { background:#101021aa; backdrop-filter:blur(5px) }
+.ssDialog > .row { padding:12px 14px 12px 20px; margin:0; justify-content:space-between }
+.ssDialog h2 { font-size:18px; gap:8px; margin:0 }
+.ssActions { justify-content:center; gap:14px }
+.ssActions .ssPrimary { height:42px; font-size:15px; margin-top:3px }
+.ssDialog .ssActions button { flex:1 }
+.ssCurtain { position:absolute; inset:0; z-index:4; display:grid; place-items:center }
+.ssResult { width:min(94vw,470px); text-align:center; padding:24px; animation:ssDeal .28s both }
+.ssResult > b { color:var(--gold); font-size:18px; letter-spacing:.2em }
+.ssResult h2 { display:block; font-size:clamp(26px,5vw,38px); margin:4px 0 8px; letter-spacing:-.04em; font-weight:900 }
+.ssStandings { display:flex; justify-content:space-evenly; margin:0 0 24px }
+.ssStandings > div { display:flex; align-items:center; flex-direction:column; gap:3px }
+.ssStandings .ssDiner { width:min(30vw,15dvh,130px) }
+.ssStandings b { color:var(--bright) }
+.ssStandings strong { font-size:23px }
+.ssStandings small { color:var(--dim); font-weight:600 }
+.ssGame.paused :is(.ssRush,.ssPop,.ssPop *,.ssLift,.ssGold span) { animation-play-state:paused }
+
+@keyframes ssDeal { from { opacity:0; transform:translateY(-12%) scale(.68) rotate(-6deg) } 72% { transform:scale(1.05) } }
+@keyframes ssWarn { to { box-shadow:0 0 0 3px #ff423d,0 0 18px #ff5238; transform:rotate(-2deg) } }
+@keyframes ssSnap { 40% { transform:scale(.6,1.4) } }
+@keyframes ssGrab {
+  from { transform:translate(-50%,-50%) scale(.7) }
+  to { transform:translate(-50%,calc(-50% + var(--dir)*23dvh)) scale(.25) rotate(36deg); opacity:0 }
+}
+@keyframes ssTwinkle { to { transform:scale(.5) rotate(20deg); opacity:.55 } }
+@keyframes ssPop {
+  0%,100% { opacity:0; transform:scale(.5) rotate(-12deg) }
+  16% { opacity:1; transform:scale(1.08) rotate(4deg) }
+  28%,86% { opacity:1; transform:scale(1) }
+}
+@keyframes ssJump { to { transform:translateY(-8%) rotate(-8deg) } }
+@keyframes ssSob { to { transform:translateY(4%) rotate(3deg) } }
+@keyframes ssDrop { to { transform:translateY(30px); opacity:0 } }
+@keyframes ssSpin { to { transform:rotate(360deg) } }
+@keyframes ssSpray { 0% { scale:.4; opacity:0 } 30% { opacity:1 } 100% { opacity:0; scale:1.45 } }
+@media(max-width:1000px) {
+  .ssCounter { padding:0 1.5vw; grid-template-columns:22% minmax(0,1fr) 15% }
+  .ssPad { font-size:12px }
+  .ssPad button { --key:32px }
+  .ssTicket { padding:2% 1% 1% }
+  .ssTop h1 span { display:none }
+  .ssFoot strong span,.ssFoot strong svg { display:none }
+  .ssRules { gap:1.4vw }
+  .ssScore { height:min(14dvh,10vw) }
+  .ssPoints { font-size:min(1.23vw,2dvh) }
+}
+@media(max-width:800px) {
+  .ssPad span,.ssPrimary kbd,.ssAdjust span,.ssFoot strong { display:none }
+  .ssCounter { grid-template-columns:23% minmax(0,1fr) 12% }
+  .ssTop .ssAdjust { padding:0; width:42px }
+}
+@media(max-width:700px) and (min-height:490px), (max-aspect-ratio: 9/11) {
+  .ssGame { grid-template-rows:55px 1fr 21dvh 1fr 83px; --rail:10px }
+  .ssTop { gap:8px }
+  .ssTop h1 { font-size:clamp(14px,3.7vw,22px) }
+  .ssTime { position:static; transform:none; font-size:23px }
+  .ssCounter { grid-template-columns:1fr 1fr; grid-template-rows:42% 53%; padding:0 3vw; align-content:center }
+  .ssScore { width:min(42vw,23dvh); height:min(10dvh,19vw); margin-left:2vw }
+  .ssPortrait { width:min(20vw,11dvh) }
+  .ssPoints,.ssBubble { font-size:min(2.7vw,1.45dvh) }
+  .ssTickets { grid-row:2; grid-column:1/-1; gap:1.4vw }
+  .ssTicket { flex-basis:min(18vw,11dvh); padding:2% 1% 1% }
+  .ssTicket::before { border-width:1px }
+  .ssPatience { font-size:10px; border-width:1px }
+  .ssPad { grid-column:2; grid-row:1; display:flex; gap:2vw }
+  .ssPad > div { position:relative; padding-bottom:16px; justify-content:center }
+  .ssPad button { --key:min(9vw,6dvh); font-size:16px }
+  .ssPad span { display:block; position:absolute; bottom:-5px; font-size:11px }
+  .ssPop i { font-size:5vw }
+  .ssFoot { flex-direction:column; justify-content:space-evenly; gap:2px }
+  .ssFoot strong { display:flex; font-size:13px }
+  .ssRules { gap:2.5vw; font-size:clamp(10px,2.65vw,15px) }
+  .ssFoot .ssPrimary { height:34px }
+  .ssActions button,.ssActions .ssPrimary { font-size:12px; padding:0 10px }
+  .ssResult { padding:18px 8px }
+}
+@media(max-height:600px) and (min-aspect-ratio: 6/5) {
+  .ssGame { grid-template-rows:42px 1fr 30dvh 1fr 46px; --rail:7px }
+  .ssTop > button,.ssTop > button:first-child,.ssTop > button:not(.ssAdjust) { height:30px; width:auto; min-width:31px; font-size:12px }
+  .ssTop h1 { font-size:17px }
+  .ssFoot .ssPrimary { height:30px; font-size:13px }
+  .ssRules { font-size:11px }
+  .ssPortrait { width:min(10vw,20dvh) }
+  .ssTicket { padding:1% .5% .5% }
+  .ssPatience { font-size:10px; border-width:1px }
+  .ssPad { gap:7px }
+  .ssPad button { --key: min(6vw,8dvh); font-size:13px }
+  .ssBubble { font-size:2.4dvh }
+  .ssPoints { font-size:2.3dvh }
+}
+@media(max-width:420px) {
+  .ssTop { gap:5px }
+  .ssTop > button:first-child,.ssTop > button:not(.ssAdjust),.ssTop .ssAdjust { width:34px; height:36px; flex:none }
+  .ssTop .ssTime { font-size:20px }
+}
+@media(max-width:360px) {
+  .ssTime svg { display:none }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ssGame *,.ssGame *::before,.ssGame *::after { animation:none !important }
+  .ssPop i,.ssLift { display:none }
+}
+
+.ssMusic[aria-pressed="true"] svg { color:var(--gold) }
+.ssMusic[aria-pressed="false"] svg { opacity:.45 }
+.ssGame .ssLocked button:disabled {
+  background:#3b3343; color:#fff2bc; box-shadow:0 3px var(--ink), inset 0 -4px #242036;
+  font-variant-numeric:tabular-nums;
+}
+.ssWait .ssSticks { opacity:.32 }
+.ssWait::before { border-style:dashed; opacity:.5 }
+.ssWait b { background:#332941; color:#ffe292; white-space:nowrap }
+.ssRules .ssBombRule { color:#ff8b78 }
+.ssBomb { filter:drop-shadow(0 0 8px #ff3d20) }
+.ssBomb .ssDish ellipse:nth-child(2) { fill:#ff8674 }
+.ssBomb .ssDish ellipse:nth-child(4) { fill:#ef4b40 }
+.ssFuse { animation:ssTwinkle .25s infinite alternate; transform-box:fill-box; transform-origin:center }
+.ssBoom {
+  position:absolute; top:50%; z-index:3; background:#ffda47; color:#2d1522; font-weight:1000;
+  display:grid; place-items:center; width:var(--dish); aspect-ratio:1;
+  font-size:calc(var(--dish)*.2); animation:ssBoom .55s both;
+  clip-path:polygon(0 48%,17% 36%,7% 12%,36% 22%,51% 0,64% 21%,93% 8%,83% 35%,100% 47%,84% 64%,92% 91%,62% 78%,50% 100%,38% 80%,7% 92%,17% 63%);
+}
+@keyframes ssBoom {
+  from { transform:translate(-50%,-50%) scale(.5) rotate(-20deg) }
+  35%,65% { transform:translate(-50%,-50%) scale(1.32) rotate(-8deg) }
+  to { transform:translate(-50%,-50%) scale(1.6); opacity:0 }
+}
+.ssGame.paused :is(.ssFuse,.ssBoom) { animation-play-state:paused }
+@media(max-width:1150px) {
+  .ssRules { gap:1.1vw }
+  .ssFoot strong span,.ssFoot strong svg { display:none }
+}
+@media(max-width:890px) {
+  .ssRules svg { display:none }
+  .ssFoot strong { font-size:13px }
+}
+@media(max-width:700px) {
+  .ssRules { justify-content:center; flex-wrap:wrap; gap:1px 2.5vw; line-height:1.2 }
+  .ssTop h1 { line-height:1.05 }
+  .ssTime { position:static; transform:none }
+}
+@media(max-width:520px) {
+  .ssTop { gap:4px }
+  .ssTop > button:first-child,.ssTop > button:not(.ssAdjust),.ssTop .ssAdjust { width:31px; height:33px; flex:none }
+  .ssRules { font-size:clamp(10px,2.55vw,13px) }
+  .ssFoot { padding:0 1vw }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ssBoom { transform:translate(-50%,-50%) }
+}

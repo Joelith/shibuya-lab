@@ -1,0 +1,169 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #f8f9ff;
+  --gold: #ffbc43;
+  --dim: #b7bfcc;
+  --edge: 22px;
+  --line: 1px solid #ffffff20;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+body { overflow: hidden }
+main, #city, .veil { position: fixed; inset: 0 }
+#city { cursor: grab; isolation: isolate }
+#city:active { cursor: grabbing }
+canvas { display: block }
+.surface {
+  position: absolute;
+  /* Keep panel colours independent of the moving WebGL scene. */
+  background: #1b2130;
+  border: 1px solid #ffffff24;
+  border-radius: 18px;
+  box-shadow: 0 8px 26px #141e3e29, 0 2px 5px #141e3e22;
+}
+button, header, .light, .row, label, .numeric, nav, footer, .clock, .rates, h2 {
+  display: flex; align-items: center;
+}
+button {
+  cursor: pointer;
+  color: inherit;
+  border: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  background: transparent;
+  justify-content: center;
+  padding: 0;
+  height: 38px;
+  width: 38px;
+  border-radius: 10px;
+  transition: background .15s, color .15s;
+}
+button:hover { background: #ffffff17 }
+button:active { transform: translateY(1px) }
+button:focus-visible, input:focus-visible, .info:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px }
+button > svg:not([size]) { width: 19px; height: 19px }
+header, nav, .show { top: var(--edge) }
+header { left: var(--edge); padding: 12px 16px 12px 13px; gap: 12px }
+.logo { display: flex; height: 36px; width: 36px; align-items: center; justify-content: center; gap: 2px; background: var(--gold); border-radius: 10px }
+.logo, .logo:hover { color: #192132; background: var(--gold) }
+h1 { font-size: 19px; font-weight: 760; letter-spacing: -.7px; margin: 0 }
+h1 b { font-weight: 500; color: #dde2ec }
+/* Reserve the same space for Walk / Wait and for one- or two-digit countdowns. */
+.light { display: grid; grid-template-columns: 19px 2.5em 2.2em; gap: 5px; margin-left: 6px; padding-left: 15px; border-left: var(--line); height: 26px; font-size: 14px; font-weight: 650 }
+.light strong { font-weight: 500; text-align: right; color: white }
+.walk { color: #55eca8 }
+.wait { color: #ff8273 }
+nav, .controls, .show { right: var(--edge) }
+nav { padding: 6px; gap: 2px; border-radius: 15px }
+.show { width: 48px; height: 48px; opacity: .55 }
+.show:hover { opacity: 1; background: #20293a }
+.controls { width: 282px; top: calc(var(--edge) + 66px); max-height: calc(100dvh - 115px); overflow: auto; scrollbar-width: thin }
+.heading { width: 100%; padding: 0 18px; height: 55px; justify-content: flex-start; gap: 10px; font-size: 16px; letter-spacing: -.3px; border-radius: 16px }
+.heading svg:first-child, h2 svg { color: var(--gold) }
+.heading svg:last-child { color: var(--dim); margin-left: auto; width: 16px }
+.settings { border-top: var(--line); padding: 17px 19px 18px }
+.field { margin-bottom: 19px; position: relative }
+.row { margin-bottom: 13px; gap: 6px }
+label { gap: 8px; font-size: 13px; font-weight: 550 }
+label svg { color: var(--dim) }
+.info { color: #9eaabc; cursor: help; display: flex }
+.info span {
+  display: none; position: absolute; bottom: calc(100% + 6px); left: 0; width: 100%;
+  padding: 11px; font-size: 12px; line-height: 1.5; background: #edf2fa; border-radius: 9px; color: #172132; z-index: 2;
+}
+.field:first-child .info span { bottom: auto; top: 34px }
+.info:hover span, .info:focus span { display: block }
+.numeric { background: #ffffff0c; border: var(--line); border-radius: 7px; padding: 0 7px; margin-left: auto; height: 28px; gap: 4px; font-size: 11px; color: var(--dim) }
+input[type="number"] { appearance: textfield; font: inherit; font-size: 13px; font-weight: 600; width: 40px; padding: 0; text-align: right; color: #fff; background: transparent; border: none }
+input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { appearance: none; margin: 0 }
+input[type="range"] { appearance: none; cursor: pointer; height: 5px; width: 100%; margin: 0; border-radius: 6px; display: block }
+input[type="range"]::-webkit-slider-thumb { appearance: none; border-radius: 50%; background: var(--gold); box-shadow: 0 1px 4px #13131580; width: 15px; height: 15px }
+input[type="range"]::-moz-range-thumb { background: var(--gold); width: 15px; height: 15px; border: none; border-radius: 50% }
+.defaults { margin-top: 27px; border: var(--line); background: #ffffff08; width: 100%; gap: 7px; font-size: 13px }
+.defaults svg { max-width: 15px }
+.stats { bottom: var(--edge); left: var(--edge); width: 220px }
+.stats .heading { font-size: 15px; height: 49px; gap: 8px }
+.fps { color: #82e9b8; font-size: 10px; font-weight: 650; margin-left: auto; letter-spacing: .2px }
+.stats .heading svg:last-child { margin-left: 1px }
+dl { margin: 0; border-top: var(--line); padding: 12px 18px 15px }
+dl div { display: flex; justify-content: space-between; font-size: 13px; line-height: 1.92 }
+dt { color: var(--dim) }
+dd { margin: 0; font-weight: 600 }
+footer { bottom: var(--edge); left: 50%; transform: translateX(-50%); padding: 9px; gap: 3px; white-space: nowrap }
+.play, .play:hover { background: var(--gold); color: #151c2a; width: 42px; height: 42px; margin-right: 4px; border-radius: 12px }
+.play:hover { background: #ffd071 }
+.clock { font-size: 13px; color: #d2d8e4; gap: 6px; padding: 0 11px 0 8px }
+.rates { gap: 2px; padding: 3px; background: #090f1c75; border-radius: 10px }
+.rates button { font-size: 13px; min-width: 36px; width: auto; padding: 0 7px; height: 30px; color: var(--dim); border-radius: 8px }
+.rates button[aria-pressed=true] { background: #465064; color: #fff }
+.jump, .stomp { width: auto; padding: 0 11px; gap: 4px; margin-left: 6px; color: var(--gold); background: #ffbc4319 }
+.jump:hover { background: #ffbc4330 }
+.stomp { background: #ff82731c; color: #ff9589; margin-left: 2px }
+.stomp:hover:enabled { background: #ff827335 }
+.stomp:disabled { opacity: .55; cursor: default; transform: none }
+.veil, .loading { display: grid; place-items: center }
+.veil { background: #141b2b70 }
+article, .loading { padding: 24px }
+.loading { left: 50%; top: 50%; transform: translate(-50%, -50%) }
+article { max-width: min(410px, 94%); max-height: 95dvh; overflow: auto }
+article button { float: right }
+article h2 { gap: 10px; margin: 6px 0 20px; font-size: 20px }
+article h3 { font-size: 16px; color: var(--gold); margin-top: 22px }
+article p { font-size: 14px; line-height: 1.55; color: #d3dbe8; margin-bottom: 0 }
+@media (max-height: 650px) {
+  .field { margin-bottom: 15px }
+  .controls { max-height: calc(100dvh - 170px) }
+  .stats { max-height: calc(100dvh - 120px); overflow: auto }
+}
+@media (min-width: 860px) and (max-width: 1110px) {
+  .stats { bottom: 94px }
+  .controls { max-height: calc(100dvh - 190px) }
+}
+@media (max-width: 1020px) {
+  .clock { display: none }
+  :root { --edge: 13px }
+  .stats { width: 205px }
+  .controls { max-height: calc(100dvh - 170px) }
+}
+@media (max-width: 859px) {
+  .stats { bottom: 86px }
+  .stats:not(.expanded) dl { display: none }
+  .controls { z-index: 1 }
+  .stats.expanded { z-index: 2 }
+  .controls:not(.open) { width: 204px }
+  .heading { height: 48px; font-size: 14px; padding: 0 13px; gap: 7px }
+  .stats .heading { padding: 0 13px }
+  nav { gap: 0; padding: 4px }
+}
+@media (max-width: 640px) {
+  :root { --edge: 10px }
+  header { padding: 9px; gap: 8px; border-radius: 13px }
+  h1 { font-size: 15px }
+  .logo { width: 30px; height: 30px; border-radius: 8px }
+  .light { font-size: 12px; padding-left: 8px; margin: 0; gap: 2px }
+  nav { top: 69px; left: var(--edge); right: auto }
+  nav button { width: 32px; height: 32px }
+  .controls { top: auto; bottom: 78px; max-height: calc(100dvh - 142px) }
+  .controls:not(.open) { width: 161px }
+  .controls.open { width: min(330px, 95vw); z-index: 3 }
+  .stats { bottom: 78px; width: 141px }
+  .stats.expanded { width: 210px }
+  .fps { display: none }
+  .heading, .stats .heading { height: 42px; font-size: 13px; padding: 0 10px }
+  footer { gap: 0; padding: 6px }
+  footer button { width: 31px }
+  .play { width: 36px; height: 36px; margin-right: 2px }
+  .rates button { min-width: 24px; padding: 0 5px; font-size: 12px }
+  .jump, .stomp { padding: 0 6px; font-size: 12px; gap: 1px; margin-left: 3px }
+}
+@media (max-width: 429px) {
+  .jump svg, .stomp svg { display: none }
+  .rates button { padding: 0 4px }
+}
+@media (max-width: 359px) {
+  .rates button { padding: 0 2px }
+  .jump, .stomp { padding: 0 3px }
+}

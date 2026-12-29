@@ -1,0 +1,9 @@
+node_modules/
+dist/
+generated_images/
+offline/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log

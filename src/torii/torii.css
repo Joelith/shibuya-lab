@@ -1,0 +1,101 @@
+.tt-game {
+  --ink:#161b34; --cream:#fff6de; --red:#cd3823; --gold:#ffce5c;
+  display:grid; place-items:center; background:#111629; font-family:"Helvetica Neue",Arial,sans-serif;
+  user-select:none; -webkit-user-select:none; color:var(--cream);
+}
+.tt-stage { width:min(100vw,177.778dvh); aspect-ratio:16/9; position:relative; container-type:inline-size }
+.tt-stage canvas { position:absolute; inset:0; width:100%; height:100% }
+.tt-game button { touch-action:manipulation }
+.tt-game svg { flex:none }
+.tt-top,.tt-score,.tt-clock,.tt-actions,.tt-keys,.tt-keys span,.tt-route,.tt-pads,.tt-caution,.tt-result {display:flex;align-items:center}
+.tt-top { position:absolute; inset:1.4cqw 1.65cqw auto; gap:.7cqw; pointer-events:none; height:3.6cqw }
+.tt-top > *, .tt-pads {
+  font-size:1.85cqw; font-weight:900; border-radius:1.05cqw; background:#131932f5; height:100%; gap:.65cqw;
+  box-shadow:0 .22cqw .55cqw #1808133b; border:.13cqw solid #ffffff75;
+}
+.tt-top button { pointer-events:auto; width:3.65cqw }
+.tt-top button:hover { background:#2f3d69 }
+.tt-top svg,.tt-game .tt-actions svg { width:1.78cqw; height:1.78cqw }
+.tt-score,.tt-clock { padding:0 1.2cqw }
+.tt-score small { font-size:1.22cqw; color:#d8d7e8 }
+.tt-score svg,.tt-clock svg { color:var(--gold) }
+.tt-clock { margin-left:auto }
+.tt-top button:nth-child(2) {margin-left:auto}
+.tt-balance {position:absolute; left:50%; transform:translateX(-50%); width:24cqw; text-align:center; padding:.5cqw 1.2cqw; height:4.6cqw}
+.tt-balance strong {display:block; font-size:1.15cqw; letter-spacing:.12em; text-transform:uppercase; margin-bottom:.53cqw}
+.tt-balance div {background:linear-gradient(90deg,#ff4634 13%,#ffcd52 20%,#4ae7b0 34% 66%,#ffcd52 80%,#ff4634 87%);border-radius:1cqw;height: .95cqw;position:relative}
+.tt-balance b { position:absolute; top:50%; transform:translate(-50%,-50%); width:1.35cqw;height:1.65cqw; background:white; border:.2cqw solid var(--ink); border-radius:30% }
+.tt-balance .tt-quake {position:absolute; left:5%; width:90%; height:.52cqw; bottom:-.5cqw; background:#571119; box-shadow:0 0 0 2px #521723}
+.tt-balance div span {background:var(--gold);display:block;height:100%;border-radius:1cqw}
+.tt-alert,.tt-hit {background:#c4271a;color:white}
+.tt-ticket {
+  position:absolute; width:36cqw; left:5cqw; top:50%; transform:translateY(-50%); padding:2.5cqw;
+  border-radius:1.7cqw; border:.24cqw solid var(--ink); color:var(--ink); background:var(--cream);
+  box-shadow:0 .55cqw 0 var(--ink),0 1.2cqw 3cqw #50132961;
+}
+.tt-route {font-size:1.04cqw; font-weight:900; letter-spacing:.14em; color:var(--red); gap:.8cqw}
+.tt-route span {background:var(--red); color:var(--cream); padding:.25cqw .5cqw; border-radius:.3cqw}
+.tt-route i {flex:1; height:.17cqw; background:repeating-linear-gradient(90deg,var(--red) 0 .35cqw,transparent .35cqw .63cqw)}
+.tt-ticket h1,.tt-ticket h2 {font-weight:1000;letter-spacing:-.065em;margin:1.25cqw 0 0; line-height:1.05}
+.tt-ticket h1 {font-size:5cqw;white-space:nowrap}
+.tt-ticket h1 em {color:var(--red);font-style:normal}
+.tt-ticket h2 {font-size:3.3cqw;justify-content:center}
+.tt-ticket p {font-size:1.39cqw; font-weight:550;line-height:1.37;margin:1.2cqw 0}
+.tt-keys {gap:.8cqw}
+.tt-keys span {flex:1;justify-content:center; background:#c83824; border-radius:.7cqw; padding:.8cqw .25cqw; color:white; gap:.4cqw; font-size:1.28cqw; font-weight:800}
+.tt-keys span+span {background:#2256a4}
+.tt-game kbd {font:800 1.3cqw "Helvetica Neue",Arial,sans-serif; background:var(--cream);color:var(--ink);border-radius:.35cqw;min-width:2cqw;text-align:center;line-height:2cqw;box-shadow:0 .17cqw #171a31}
+.tt-game kbd:first-child {margin-left:.4cqw}
+.tt-caution {gap:.85cqw; color:#9c2e24; font-weight:750; font-size:1.22cqw;line-height:1.3}
+.tt-caution svg {height:1.85cqw;width:1.85cqw}
+.tt-actions { gap:.92cqw; margin-top:1.7cqw }
+.tt-actions button {font-size:1.5cqw; font-weight:800; border-radius:.84cqw; width:auto; height:4.2cqw; gap:.75cqw; padding:0 1.2cqw}
+.tt-actions .tt-go,.tt-adjust {color:var(--ink); background:var(--gold); box-shadow:0 .23cqw var(--ink);border:.18cqw solid var(--ink)}
+.tt-adjust {background:transparent}
+.tt-actions .tt-go { flex:1; font-size:1.73cqw }
+.tt-actions .tt-go:hover {background:#ffd980}
+.tt-adjust:hover {background:#ffdda8}
+.tt-actions .tt-go kbd {font-size:1cqw;line-height:1.72cqw;background:#fff3cf9c;padding:0 .42cqw}
+.tt-pads { position:absolute; bottom:.9cqw; gap:.4cqw; height:auto; padding:.38cqw; font-size:1.35cqw; touch-action:none}
+.tt-p0 {left:1.4cqw;--btn:#db3828}
+.tt-p1 {right:1.4cqw;--btn:#215ec9}
+.tt-pads b {padding:0 .45cqw}
+.tt-pads button {width:4.6cqw; height:3.7cqw; font-size:1.84cqw;font-weight:900; background:var(--btn);border-radius:.65cqw;touch-action:none}
+.tt-pads button[aria-pressed=true] {background:var(--gold);color:var(--ink)}
+.tt-shade {position:absolute;inset:0;display:grid;place-items:center;background:#14152e70}
+.tt-shade .tt-ticket { position:relative; transform:none; top:auto; left:auto; text-align:center; width:42cqw }
+.tt-result {justify-content:center;gap:1cqw;margin:1.2cqw auto;font-weight:900; font-size:3.3cqw; color:var(--red)}
+.tt-result small {font-size:1.38cqw;color:var(--ink)}
+.tt-result svg {width:3cqw;height:3cqw}
+.tt-dialog {background:var(--ink);color:white;border:1px solid #fff4;border-radius:18px;padding:0;width:min(400px,94vw)}
+.tt-dialog::backdrop {background:#101429af}
+.tt-dialog h2 {font-size:19px;margin:0 auto 0 0}
+.tt-dialog>.row {padding:10px 16px;margin:0}
+.tt-dialog .tt-actions {margin:25px 0 0;gap:12px}
+.tt-dialog .tt-actions button {font-size:15px;height:40px;gap:7px;padding:0 18px}
+.tt-dialog .tt-actions svg {width:18px;height:18px}
+@media(max-aspect-ratio: 1/1) {
+  .tt-game {background:linear-gradient(#192c46,#18142c)}
+  .tt-stage:after {content:"Rotate for a wider view";position:absolute;top:calc(100% + 20px);width:100%;text-align:center;color:#fffa;font-size:14px}
+  .tt-ticket {width:min(88vw,430px);padding:22px;left:50%;transform:translate(-50%,-50%);border-radius:16px}
+  .tt-keys span,.tt-ticket p,.tt-caution,.tt-route,.tt-actions button,.tt-actions .tt-go,.tt-game kbd,.tt-result small {font-size:14px}
+  .tt-game kbd {min-width:20px;line-height:24px}
+  .tt-keys span {padding:8px 0}
+  .tt-ticket h1,.tt-ticket h2,.tt-result {font-size:9vw;margin-top:12px}
+  .tt-ticket p {margin:14px 0}
+  .tt-actions {margin-top:16px}
+  .tt-actions button {height:40px;padding:0 10px}
+  .tt-game .tt-actions svg,.tt-top svg {width:18px;height:18px}
+  .tt-actions kbd,.tt-stage:has(.tt-ticket):after {display:none}
+  .tt-top {top:calc(28.125vw - 50dvh + 12px);height:36px;gap:5px}
+  .tt-top button {width:36px}
+  .tt-score,.tt-clock {font-size:16px}
+  .tt-score small {font-size:12px}
+  .tt-balance {top:48px;width:58vw;height:36px}
+  .tt-balance strong {font-size:12px}
+  .tt-balance div {height:8px}
+  .tt-balance b {height:15px;width:12px}
+  .tt-pads {top:calc(28.125vw + 50dvh - 80px);bottom:auto;font-size:14px}
+  .tt-pads button {width:15vw;height:55px;font-size:21px}
+  .tt-shade .tt-ticket {width:90vw}
+}

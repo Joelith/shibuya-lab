@@ -1,0 +1,266 @@
+.kgGame {
+  --ink:#201833; --gold:#ffcc42; --paper:#fff5d8;
+  --pattern:radial-gradient(circle at 50% 100%,transparent 24%,#fff1 25% 29%,transparent 30% 46%,#fff1 47% 51%,transparent 52% 69%,#fff1 70% 74%,transparent 75%) 0 0/54px 27px;
+  background:var(--ink); color:var(--paper); display:grid; overflow:hidden; isolation:isolate;
+  grid-template-rows:clamp(52px,8dvh,84px) 1fr clamp(78px,12dvh,126px);
+  font-family:"Avenir Next","Trebuchet MS",system-ui,sans-serif; font-weight:800; user-select:none;
+}
+.kgSide0 { --team:#ee3834; --shade:#ac1e2a; --bowl:#cb2327; --hair:#28304a; --dir:1 }
+.kgSide1 { --team:#008fa6; --shade:#075881; --bowl:#16769e; --hair:#823c24; --dir:-1 }
+.kgTop,.kgDeck {
+  position:relative; display:flex; align-items:center; gap:14px; padding:0 2vw;
+  z-index:4; background:var(--pattern),var(--ink); box-shadow:0 2px 12px #140c25aa;
+}
+.kgTop { border-bottom:3px solid #e69036 }
+.kgTop h1 { font-size:clamp(18px,1.85vw,32px); font-weight:900; letter-spacing:-.05em; margin-right:auto }
+.kgTop h1 span { font-size:.65em; margin-left:.5em; letter-spacing:.12em; color:var(--gold) }
+.kgGame button { touch-action:none; width:auto; padding:0 14px; gap:.55em; font-weight:800; border:1px solid #ffffff38; background:#ffffff0c }
+.kgGame button:hover:enabled { background:#ffffff23 }
+.kgGame button:disabled { cursor:default; transform:none }
+.kgTop .kgAudio,.kgTop button:first-child,.kgTop button[aria-label="Pause race"] { padding:0; width:38px }
+.kgArena {
+  position:relative; display:flex; min-height:0; overflow:hidden; isolation:isolate;
+  background:linear-gradient(#0e102a35 0%,transparent 40%),url('./shop.webp') center center/100% 100% no-repeat;
+}
+.kgLane { width:50%; position:relative; isolation:isolate; text-align:center; min-width:0 }
+.kgBanner {
+  position:absolute; top:5%; left:69%; transform:translateX(-50%) skew(-7deg);
+  display:grid; grid-template-columns:auto auto; gap:.35em .9em; align-items:center;
+  background:#221b31; border:3px solid #171128; box-shadow:0 4px #160c23b3,inset 0 0 0 2px #fff3;
+  border-radius:12px; padding:.45em .85em .5em; white-space:nowrap; font-size:min(1.23vw,2.5dvh); z-index:3;
+}
+.kgSide1 .kgBanner,.kgSide1 .kgRival { left:31% }
+.kgBanner b { padding:.2em .6em; text-transform:uppercase; font-size:.9em; font-weight:900; border-radius:6px; background:var(--team); color:white }
+.kgBanner strong { font-size:1.24em; font-weight:900 }
+.kgBanner > div { grid-column:1/-1; border-radius:6px; background:#51455e; height:.4em; overflow:hidden }
+.kgBanner i { display:block; height:100%; border-radius:6px; background:#ffda45; transition:width .12s }
+.kgRival {
+  position:absolute; width:min(55%,61dvh); overflow:visible; left:69%; bottom:5%; transform:translateX(-50%);
+  filter:drop-shadow(0 5px 1px #2d122646);
+}
+.kgPerson { transform-origin:240px 346px; animation:kgIdle 2.4s infinite ease-in-out alternate }
+.kgFace { transform-origin:258px 138px }
+.kgFace.chomp { animation:kgChomp .18s both }
+.kgFace.stuffed { animation:kgBlush .55s infinite alternate }
+
+.kgSteam { animation:kgSteam 1.9s infinite ease-out }
+.kgCrumbs { animation:kgCrumbs .32s ease-out both }
+.kgVs {
+  position:absolute; z-index:3; left:50%; top:24%; transform:translate(-50%,-50%) rotate(-9deg);
+  color:var(--gold); font:italic 1000 min(4.5vw,8dvh)/1 system-ui; letter-spacing:-.095em;
+  -webkit-text-stroke:.105em var(--ink); paint-order:stroke fill;
+  text-shadow:.03em .075em #e43719,.05em .12em #30132c; pointer-events:none;
+}
+.kgGame .kgPrimary { --team:#ffcf48; --shade:#b3611d; color:#231932; margin:0 auto 5px; height:clamp(40px,6.5dvh,70px) }
+.kgPrimary kbd { font-size:.62em; background:transparent; border:1px solid #39223299; box-shadow:none }
+.kgActions { display:flex; align-items:center; gap:14px; justify-content:center }
+.kgActions .kgPrimary { margin:0 0 4px; font-size:16px; height:43px }
+.kgDialog,.kgPause { background:var(--ink); color:white; border:2px solid #ffffff40; width:min(390px,94vw);
+  max-height:94dvh; padding:0; border-radius:18px; overflow:auto }
+.kgCover,.kgDialog::backdrop { background:#140d22aa; backdrop-filter:blur(5px) }
+.kgDialog > .row { padding:12px 16px; margin:0; justify-content:space-between }
+.kgDialog .field { margin-bottom:15px }
+.kgDialog .field .row { margin-bottom:8px }
+.kgDialog .kgActions { margin-top:20px }
+.kgDialog h2 { margin:0; font-size:18px; gap:8px }
+.kgCover { position:absolute; inset:0; display:grid; place-items:center; z-index:5 }
+.kgPause { padding:24px 12px }
+.kgPause h2 { justify-content:center; margin:0 0 20px }
+.kgGame.paused .kgArena * { animation-play-state:paused }
+.finished .kgRival { width:min(67%,63dvh); bottom:1% }
+.finished .kgBowl { animation:kgClear .52s ease-in both }
+.kgLane.won::before {
+  content:""; position:absolute; inset:-55%; z-index:-1; background:repeating-conic-gradient(#ffb618bb 0 9deg,#ffe979aa 10deg 15deg);
+  mask-image:radial-gradient(ellipse, black 0%, transparent 65%); animation:kgSpin 15s linear infinite;
+}
+.kgLane.lost { background:linear-gradient(#14134288,#17235466) }
+.won .kgPerson { animation:kgExpand .75s both,kgVictory .48s .75s ease-in-out infinite alternate }
+.lost .kgPerson { animation:kgShrink .8s both, kgSob .15s .8s infinite alternate }
+.kgTear { animation:kgTear .45s infinite }
+.kgConfetti { position:absolute; inset:0; pointer-events:none }
+.kgConfetti i { position:absolute; top:-10%; width:1.5%; height:3%; background:#fff17a; animation:kgRain linear infinite }
+.kgConfetti i:nth-child(3n) { background:#ff5064 }
+.kgConfetti i:nth-child(3n+1) { background:#54ffe5 }
+@keyframes kgIdle { to { transform:translateY(-4px) rotate(1deg) } }
+@keyframes kgChomp { 50% { transform:translateY(5px) rotate(1deg) } }
+
+@keyframes kgShiver { from { transform:rotate(-2deg) } to { transform:rotate(2deg) } }
+@keyframes kgBlush { to { filter:saturate(1.8) } }
+@keyframes kgSteam { from { opacity:0 } 30% { opacity:.8 } to { transform:translateY(-54px); opacity:0 } }
+@keyframes kgCrumbs { to { transform:translate(62px,-76px) rotate(7deg); opacity:0 } }
+@keyframes kgClear { to { transform:translateY(520px) } }
+@keyframes kgExpand { from { transform:scale(.62) } 65% { transform:scale(1.13,.9) } to { transform:scale(1) } }
+@keyframes kgVictory { from { transform:rotate(-3deg) } to { transform:rotate(3deg) translateY(-12px) } }
+@keyframes kgShrink { from { transform:scale(1.18) } to { transform:scale(.75) } }
+@keyframes kgSob { from { transform:scale(.75) rotate(-2deg) } to { transform:scale(.75) rotate(2deg) } }
+@keyframes kgTear { to { transform:translateY(52px); opacity:0 } }
+@keyframes kgSpin { to { transform:rotate(360deg) } }
+@keyframes kgRain { to { transform:translateY(120dvh) rotate(760deg) } }
+.kgSong,.kgMic,.kgTime { display:flex; align-items:center; gap:.5em; color:var(--gold); letter-spacing:.04em; font-weight:900; font-size:min(1.25vw,2.6dvh) }
+.kgSong { position:absolute; left:50%; transform:translateX(-50%); white-space:nowrap }
+.kgFaster { color:#92fff1; animation:kgTempo .32s ease-out }
+@keyframes kgTempo { from { scale:1.16; text-shadow:0 0 12px #68fff7 } }
+.kgSong i { background:currentColor; width:4px; height:4px; border-radius:50% }
+.kgTrack {
+  position:absolute; inset:4% auto 4% 1.4vw; width:18vw; display:flex; flex-direction:column;
+  border-radius:18px; color:white; border:3px solid var(--ink); background:var(--team); overflow:hidden;
+  box-shadow:0 0 0 2px #fff5d8,0 6px 0 2px var(--shade),0 14px 30px #15091d77;
+}
+.kgSide1 .kgTrack { left:auto; right:1.4vw }
+.kgCombo { font-size:min(1.75vw,3.3dvh); font-weight:1000; text-transform:uppercase; letter-spacing:.04em;
+  font-style:italic; padding:.3em 0; text-shadow:0 2px var(--shade); border-bottom:3px solid var(--ink) }
+.kgCombo span { font-size:.72em }
+.kgRoad { display:flex; flex:1; position:relative; overflow:hidden; background:linear-gradient(#130e26,#291b45 65%,#19142d) }
+.kgStrip { position:relative; width:33.333%; height:100%; box-shadow:inset 1px 0 #ffffff26, inset -1px 0 #ffffff26;
+  background:linear-gradient(transparent 30%, color-mix(in srgb,var(--key) 12%,transparent)) }
+.kgStrip.key0 { --key:#ff709b; --rim:#b82a58 }
+.kgStrip.key1 { --key:#ffdb58; --rim:#c08016 }
+.kgStrip.key2 { --key:#5ae9f4; --rim:#137da9 }
+.kgLine,.kgStrike { position:absolute; width:100%; height:2px; background:#ffffff19; left:0 }
+.kgLine.bar { background:#fff4 }
+.kgStrike { background:white; height:4px; box-shadow:0 0 7px 2px #fff9e3,0 0 19px 5px var(--gold); transform:translateY(-50%) }
+.kgGame .kgPad,.kgNote {
+  position:absolute; left:50%; transform:translate(-50%,-50%); color:var(--key); border:3px solid var(--key);
+  background:#271d39; border-radius:30%; width:min(4.96vw,9dvh); aspect-ratio:1; height:auto;
+  font-size:min(2.4vw,4.9dvh); font-weight:1000; padding:0; display:grid; place-items:center; line-height:1;
+  box-shadow:0 0 0 2px var(--ink),0 4px var(--rim),inset 0 0 12px #ffffff18;
+}
+.kgSide1 .kgPad,.kgSide1 .kgNote { font-family:system-ui,sans-serif; font-size:min(3.1vw,6.1dvh); padding-bottom:.09em }
+.kgGame .kgPad:hover:enabled { background:#392c54 }
+.kgGame .kgPad:disabled,.kgGame .kgPad:active { transform:translate(-50%,-50%) }
+.kgGame .kgPad.pressed,.kgGame .kgPad:active:enabled { background:white; color:var(--ink); box-shadow:0 0 24px var(--key) }
+.kgNote { pointer-events:none; width:min(4.2vw,7.5dvh); color:var(--ink); background:var(--key); border:2px solid #fffb;
+  box-shadow:0 0 0 2px #171228,0 5px var(--rim),0 0 15px color-mix(in srgb,var(--key) 38%,transparent),inset 0 4px 0 #fffa }
+.kgTrack.ache .kgRoad { background:linear-gradient(#201329,#7f2339) }
+.kgTrack.ache .kgPad { opacity:.5 }
+.kgCall,.kgOuch,.kgStats { position:absolute; top:61%; left:50%; transform:translateX(-50%) rotate(-6deg); white-space:nowrap;
+  color:var(--gold); font-size:min(2.5vw,5dvh); font-weight:1000; font-style:italic; text-transform:uppercase;
+  -webkit-text-stroke:.16em var(--ink); paint-order:stroke fill; text-shadow:0 .11em #220d24; pointer-events:none }
+.kgCall { animation:kgCall .37s ease-out both; top:62%; left:69% }
+.kgSide1 .kgCall { left:31% }
+.kgCall.Miss,.kgOuch { color:#ff8290 }
+.kgCall.Good { color:#73fff6 }
+.kgOuch { top:54%; left:69%; color:#fff; background:#cf233a; padding:.15em .45em; border:3px solid var(--ink); border-radius:.3em; font-size:min(2.1vw,4dvh); animation:kgShock .14s infinite alternate }
+.kgSide1 .kgOuch { left:31% }
+.kgPain { transform-origin:center; animation:kgShock .14s infinite alternate }
+.kgPerson.stuffed { transform-origin:240px 434px; animation:kgShiver .085s infinite alternate }
+@keyframes kgShock { to { scale:1.06 } }
+@keyframes kgCall { from { scale:.6; opacity:0 } 24% { scale:1.12; opacity:1 } to { translate:0 -4dvh; opacity:.9 } }
+.kgDeck { justify-content:space-evenly; gap:1vw; border-top:3px solid #e49830; text-align:center }
+.kgDeck > .kgPrimary { margin:0 0 5px }
+.kgGuide { width:32%; font-size:min(1.48vw,2.75dvh); color:var(--gold) }
+.kgGuide small { display:block; margin-top:.25em; color:var(--paper); font-size:.77em; font-weight:650 }
+.kgGame .kgPrimary { font-size:clamp(14px,1.48vw,25px); font-weight:900; border-radius:12px;
+  background:var(--team); box-shadow:inset 0 3px #fff4,0 4px var(--shade),0 7px #140f24 }
+.kgGame .kgPrimary:hover:enabled { background:#ffe285 }
+.kgGame .kgPrimary kbd { font:800 .68em system-ui; padding:.2em .4em; border-radius:.26em }
+.kgProgress { position:absolute; top:-3px; left:0; height:4px; background:#92fff1; box-shadow:0 0 12px #68fff7 }
+.kgMic,.kgTime { width:21%; justify-content:center }
+.kgTime { font-size:min(2vw,4dvh) }
+.kgTime div { display:flex; gap:.3em }
+.kgTime i { width:.4em; height:.4em; background:#fff3; border-radius:100% }
+.kgTime .lit { background:#7dffed; box-shadow:0 0 12px #5effc7 }
+.kgLyrics,.kgCount { width:50%; font-size:min(2.45vw,4.25dvh); line-height:1.2 }
+.kgLyrics span { color:#fff8df; font-size:.58em; letter-spacing:.16em; display:block }
+.kgLyrics b { display:inline-block; margin:0 .12em; color:#b4a4c6; font-style:italic; font-weight:1000 }
+.kgLyrics .sung,.kgCount b { color:var(--gold); text-shadow:0 .08em #ba3c41 }
+.kgCount b { display:inline-block; animation:kgShock .2s; margin-left:.3em }
+.finished .kgActions strong { color:var(--gold); font-size:min(3.2vw,5dvh); font-weight:1000 }
+.finished .kgRival,.finished .kgBanner { left:50% }
+.kgStats { top:74%; transform:translateX(-50%) rotate(-4deg); font-size:min(1.9vw,4dvh); color:white }
+@media(max-width:1050px) {
+  .kgTop h1 span,.kgTop button span,.kgPrimary kbd { display:none }
+  .kgTop button { width:38px; padding:0 }
+  .kgSong { font-size:14px }
+}
+@media(max-width:760px) {
+  .kgGame { grid-template-rows:46px 1fr 72px }
+  .kgTop { gap:6px }
+  .kgTop h1 { font-size:15px }
+  .kgSong { position:static; transform:none; font-size:12px }
+  .kgTop button,.kgTop button:first-child,.kgTop .kgAudio,.kgTop button[aria-label="Pause race"] { width:32px; height:32px }
+  .kgTrack { border-radius:11px }
+  .kgDeck .kgPrimary { height:36px }
+  .kgGuide small { font-size:10px }
+}
+@media(max-aspect-ratio:6/5) {
+  .kgRival,.kgSide1 .kgRival { left:50%; width:min(85%,32dvh); bottom:auto; top:11% }
+  .kgBanner,.kgSide1 .kgBanner { left:50%; top:1.6%; font-size:min(2.4vw,1.7dvh); padding:.28em .7em; gap:.2em .56em }
+  .kgTrack,.kgSide1 .kgTrack { inset:47% 7% 3%; width:auto }
+  .kgCombo { font-size:min(3vw,2.3dvh) }
+  .kgGame .kgPad { width:min(11vw,7dvh); font-size:min(6vw,4dvh) }
+  .kgNote { width:min(9vw,5dvh); font-size:min(5vw,3.6dvh) }
+  .kgCall,.kgOuch { font-size:4.5vw }
+  .kgCall,.kgSide1 .kgCall,.kgOuch,.kgSide1 .kgOuch { left:50%; top:30% }
+  .kgArena { background-size:auto 100% }
+  .kgVs { font-size:6vw }
+  .kgGuide { font-size:2.3vw }
+  .kgGuide small { font-size:1.7vw }
+  .kgLyrics,.kgCount { font-size:min(4.1vw,4dvh); width:65% }
+  .kgMic,.kgTime { font-size:2vw; width:17% }
+  .kgTime div { display:none }
+  .finished .kgRival { top:22%; width:90% }
+  .kgStats { font-size:3.2vw; top:64% }
+}
+@media(max-width:600px) {
+  .kgSong,.kgMic,.kgGuide:last-child { display:none }
+  .kgGuide { width:50%; font-size:3.2vw }
+  .kgGuide small { font-size:2.55vw }
+  .kgTime { font-size:3.6vw }
+  .kgLyrics,.kgCount { width:76%; font-size:5vw }
+  .kgGame .kgPrimary { font-size:13px; padding:0 8px }
+  .kgTop h1 { font-size:13px }
+}
+@media(max-height:520px) and (min-aspect-ratio:6/5) {
+  .kgGame { grid-template-rows:40px 1fr 55px }
+  .kgTop button { height:30px }
+  .kgRival { width:min(50%,50dvh); bottom:2% }
+  .kgGame .kgPad,.kgNote { border-width:2px }
+  .kgBanner { top:2% }
+  .kgGame .kgPrimary { height:32px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .kgGame *,.kgGame *::before { animation:none!important }
+  .finished .kgBowl,.kgConfetti,.kgCrumbs { display:none }
+}
+
+/* Keep the song picker available before a race and between rematches. */
+.kgTop .kgPick {
+  width:auto; padding:0 .8em; gap:.5em; font-weight:900; color:var(--gold);
+  border-color:#ffce4980; background:#ffce4912; height:min(40px,6.6dvh)
+}
+.kgPick b { font-weight:900 }
+.kgPick svg { width:1.1em; height:1.1em }
+.kgSongs { width:min(470px,94vw); padding:0 14px 15px }
+.kgSongs > .row { padding:12px 0 }
+.kgSongs .row button { width:36px; padding:0 }
+.kgChoice { display:flex; gap:9px; align-items:center }
+.kgChoice + .kgChoice { margin-top:9px }
+.kgChoice .kgPreview { flex:none; width:39px; height:39px; border-radius:50%; color:var(--gold); padding:0 }
+.kgPreview svg { width:16px; height:16px }
+.kgPreview:disabled { opacity:.45 }
+.kgChoice .kgChoose {
+  flex:1; width:auto; height:auto; display:grid; grid-template-columns:1fr auto; gap:.3em .6em;
+  text-align:left; padding:.9em; color:var(--paper)
+}
+.kgChoose[aria-pressed=true] { background:#ffcf4817; border-color:var(--gold) }
+.kgChoose strong { display:flex; align-items:center; gap:.4em; font-size:1.1em; font-weight:900 }
+.kgChoose svg,.kgChoose span { color:var(--gold) }
+.kgChoice .kgChoose span { display:block; grid-column:2; grid-row:1; font-size:.9em; white-space:nowrap }
+.kgChoose small { grid-column:1/-1; color:#e4dbee; font-weight:600 }
+.kgSongs p { text-align:center; font-size:13px; margin:12px 0 0 }
+@media(max-width:1050px) {
+  .kgTop .kgPick span { display:inline }
+  .kgTop .kgPick { font-size:12px }
+}
+@media(max-width:880px) {
+  .kgTop .kgPick { position:static; transform:none }
+}
+@media(max-width:660px) {
+  .kgTop .kgPick { display:flex; padding:0 .55em }
+  .kgTop .kgPick i,.kgTop .kgPick span,.kgTop .kgPick svg:first-child { display:none }
+  .kgTop h1 { overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+}
+@media(max-width:390px) {
+  .kgChoice .kgChoose { font-size:12px; padding:.8em }
+}

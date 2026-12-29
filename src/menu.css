@@ -1,0 +1,107 @@
+.menu {
+  --ink: #182238;
+  --red: #db3927;
+  --gold: var(--red);
+  overflow-y: auto;
+  color: var(--ink);
+  background: #f7f5ed;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  isolation: isolate;
+}
+.menu::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Cg stroke='%23182238' fill='%23f7f5ed' stroke-width='1.3'%3E%3Cdefs%3E%3Cpath id='a' d='M0 40a40 40 0 0 1 80 0M7 40a33 33 0 0 1 66 0M14 40a26 26 0 0 1 52 0M21 40a19 19 0 0 1 38 0M28 40a12 12 0 0 1 24 0M35 40a5 5 0 0 1 10 0'/%3E%3C/defs%3E%3Cuse href='%23a' x='-40' y='-20'/%3E%3Cuse href='%23a' x='40' y='-20'/%3E%3Cuse href='%23a'/%3E%3Cuse href='%23a' x='-40' y='20'/%3E%3Cuse href='%23a' x='40' y='20'/%3E%3Cuse href='%23a' y='40'/%3E%3C/g%3E%3C/svg%3E");
+  opacity: .085;
+  mask-image: linear-gradient(transparent 46%, black);
+}
+.mast, .brand, .selection h1, .caption > span { display: flex; align-items: center }
+.mast {
+  justify-content: space-between;
+  padding: 0 5vw;
+  height: clamp(68px, 10vh, 92px);
+  border-bottom: 1px solid #18223825;
+}
+.brand { font-weight: 800; font-size: 24px; letter-spacing: -1.1px; gap: 12px }
+.sun { background: var(--red); height: 38px; width: 38px; border-radius: 50%; position: relative; overflow: hidden }
+.sun::after { content:""; position: absolute; inset: 53% -10% 0; background: repeating-linear-gradient(110deg,#f7f5ed 0 3px,transparent 3px 8px) }
+.brand span[lang] { font-size: 13px; letter-spacing: 2px; border-left: 1px solid #18223848; padding-left: 14px; margin-left: 2px }
+.fullscreen { width: auto; gap: 9px; padding: 0 13px; border: 1px solid #18223840; border-radius: 8px; font-size: 13px }
+.fullscreen:hover { background: #1822380c }
+.fullscreen svg { max-width: 16px }
+.selection { width: min(90%, 1360px); margin: clamp(30px, 6.5vh, 84px) auto 52px }
+.selection h1 { gap: 20px; font-size: clamp(34px, 3.5vw, 52px); letter-spacing: -.055em; margin-bottom: clamp(22px, 3.7vh, 44px); font-weight: 750 }
+.selection h1 span { color: var(--red); font-size: 14px; letter-spacing: .12em; align-self: end; margin-bottom: .53em }
+.posters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 30px) }
+.poster {
+  display: flex; flex-direction: column; align-items: stretch;
+  min-width: 0; text-align: left; height: auto; width: 100%; overflow: hidden; border-radius: 17px;
+  background: #fffefa; box-shadow: 0 1px 2px #1822381a, 0 10px 25px #1822380e, 0 0 0 1px #18223817;
+  transition: box-shadow .2s, transform .2s;
+}
+.poster:hover, .poster:focus-visible { background: #fffefa; transform: translateY(-4px); box-shadow: 0 12px 35px #18223826 }
+.cover { display: block; position: relative; width: 100%; aspect-ratio: 1.44; overflow: hidden }
+.cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s }
+.poster:hover img { transform: scale(1.035) }
+.serial { position: absolute; top: 18px; left: 18px; background: #111b30ee; color: white; border-radius: 5px; padding: 7px 10px; font: bold 12px ui-monospace, monospace; letter-spacing: .08em }
+.caption { --pad: clamp(16px, 1.7vw, 26px); padding: var(--pad); position: relative; flex: 1; display: flex; flex-direction: column }
+.destination { gap: 6px; color: #bf3221; text-transform: uppercase; font-size: 12px; letter-spacing: .12em; font-weight: 700 }
+.destination svg { width: 15px; height: 15px; stroke-width: 2.5 }
+.destination span { margin-left: 4px }
+.poster strong { font-size: clamp(21px, 1.88vw, 30px); letter-spacing: -.045em; margin: 9px 0 7px; line-height: 1.12 }
+.description { font-size: clamp(14px, 1.15vw, 17px); color: #535967; font-weight: 400; line-height: 1.5; margin-bottom: 18px }
+.mode { margin-top: auto; gap: 8px; font-size: 14px; min-height: 34px }
+.mode svg { width: 18px }
+.launch { justify-content: center; background: var(--red); color: white; width: 45px; height: 45px; border-radius: 50%; position: absolute; bottom: calc(var(--pad) - 4px); right: var(--pad) }
+.launch svg { width: 24px; height: 24px; transition: transform .2s }
+.poster:hover .launch svg { transform: translateX(3px) }
+@media(min-width: 1180px) {
+  .selection { width:min(90%, 1340px) }
+  .posters { gap:clamp(14px,1.4vw,24px) }
+  .caption { --pad:clamp(15px,1.27vw,23px) }
+  .poster strong { font-size:clamp(20px,1.65vw,29px) }
+  .poster .description { font-size:clamp(14px,1.04vw,17px) }
+  .launch { width:39px; height:39px }
+  .serial { top:12px; left:12px }
+}
+@media(min-width: 930px) and (max-width: 1179px) {
+  .posters { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@media(min-width: 681px) and (max-width: 929px) {
+  .selection { max-width: 855px }
+  .posters { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .poster strong { font-size: 26px }
+  .cover { aspect-ratio: 1.85 }
+}
+@media(max-width: 680px) {
+  .selection { max-width: 510px }
+  .posters { grid-template-columns: 1fr }
+  .poster strong { font-size: 26px }
+  .cover { aspect-ratio: 1.7 }
+  .selection h1 { flex-direction: column; align-items: flex-start; gap: 7px; font-size: clamp(27px, 7.8vw, 36px) }
+  .selection h1 span { align-self: start; margin: 0; font-size: 11px }
+  .fullscreen { font-size: 0; gap: 0; width: 37px; padding: 0 }
+  .brand { font-size: 21px; gap: 9px }
+  .brand span[lang] { font-size: 11px }
+  .serial { top: 12px; left: 12px }
+}
+@media(prefers-reduced-motion: reduce) { .poster, .cover img, .launch svg { transition: none } }
+@media(min-width:930px) {
+  .menu .selection { margin-top:clamp(16px,3vh,38px) }
+  .menu .selection h1 { margin-bottom:clamp(14px,2.4vh,30px); font-size:clamp(30px,3vw,42px) }
+  .menu .cover { aspect-ratio:2.2; max-height:22vh }
+  .menu .caption { --pad:clamp(13px,1.65vh,20px) }
+  .menu .description { margin-bottom:9px }
+}
+@media(min-width:1180px) {
+  .posters { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .menu .cover { aspect-ratio:1.85 }
+}
+.menu-choice { display:flex; gap:12px; justify-content:space-between; align-items:center; margin-bottom:clamp(16px,2.5vh,32px) }
+.menu .menu-choice h1 { margin:0 }
+.party-link { background:#d73424; color:white; gap:10px; width:auto; padding:0 20px; height:46px; font-size:16px; border-radius:24px; box-shadow:0 4px #9e271a }
+.party-link:hover { background:#bc2d1b }
+@media(max-width:680px) { .menu-choice { align-items:stretch; flex-direction:column } }

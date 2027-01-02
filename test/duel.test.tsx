@@ -121,11 +121,15 @@ test('the lobby offers solo mode, party matches use the roster and resume old se
   const html=renderToStaticMarkup(<Flip/>)
   expect(html).toContain('Single player')
   expect(html).toContain('Start duel')
+  expect(html).toContain('aria-label="Player 1"')
+  expect(html).toContain('aria-label="Player 2"')
   const party=(turn:0|1)=>renderToStaticMarkup(<PartyContext.Provider value={{
     names:['Tiger','Panda'],turn,seed:1,finish:()=>{},back:()=>{},
   }}><Flip/></PartyContext.Provider>)
-  expect(party(0)).toContain('Tiger')
-  expect(party(0)).not.toContain('Single player')
+  const duel=party(0)
+  expect(duel).toContain('aria-label="Tiger"')
+  expect(duel).toContain('aria-label="Panda"')
+  expect(duel).not.toContain('Single player')
   expect(party(1)).toContain('Start flip')
   expect(party(1)).toContain('Panda')
 })

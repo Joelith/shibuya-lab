@@ -1,5 +1,6 @@
 import {
   bird,
+  chill,
   disciplines,
   effect,
   effects,
@@ -7,7 +8,7 @@ import {
   landing,
   power,
   sight,
-  target,
+  targets,
   tears,
   total,
   wind,
@@ -228,6 +229,32 @@ function prize(c: Brush, index: number): void {
     for (let j = 0; j < 3; j++) line(c, s * 102, j * 22, s * 123, j * 22 - 10, gold, 7)
   }
 }
+function shelf(c: Brush, b: Point & { radius: number }): void {
+  const scale = b.radius / 100
+  c.save()
+  c.translate(b.x, b.y)
+  c.scale(scale, scale)
+  for (const side of [-1, 1]) {
+    c.save()
+    c.translate(((side === -1 ? 150 : 1290) - b.x) / scale, 110)
+    c.scale(1 / scale, 1 / scale)
+    for (let k = 0; k < 3; k++) {
+      const x = k === 2 ? -23 : -51 + k * 55,
+        y = k === 2 ? -102 : -50
+      rect(c, x, y, 50, 50, ink, 5)
+      rect(c, x + 2, y + 2, 46, 46, [red, '#23898a', '#f39027'][k], 4)
+      rect(c, x + 21, y, 8, 50, gold)
+      rect(c, x, y + 9, 50, 8, gold)
+      for (const s of [-1, 1]) circle(c, x + 25 + s * 6, y - 6, 6, 'transparent', 4, gold)
+    }
+    c.restore()
+  }
+  const length = 1540 / scale
+  rect(c, -length, 113, length * 2, 36, '#382121', 3)
+  rect(c, -length, 113, length * 2, 11, '#e2a459')
+  rect(c, -length, 128, length * 2, 9, wood)
+  c.restore()
+}
 function board(c: Brush, g: Game, b: Point & { radius: number }): void {
   const gun = event(g) === 2,
     scale = b.radius / 100
@@ -235,25 +262,6 @@ function board(c: Brush, g: Game, b: Point & { radius: number }): void {
   c.translate(b.x, b.y)
   c.scale(scale, scale)
   if (gun) {
-    for (const side of [-1, 1]) {
-      c.save()
-      c.translate(((side === -1 ? 150 : 1290) - b.x) / scale, 110)
-      c.scale(1 / scale, 1 / scale)
-      for (let k = 0; k < 3; k++) {
-        const x = k === 2 ? -23 : -51 + k * 55,
-          y = k === 2 ? -102 : -50
-        rect(c, x, y, 50, 50, ink, 5)
-        rect(c, x + 2, y + 2, 46, 46, [red, '#23898a', '#f39027'][k], 4)
-        rect(c, x + 21, y, 8, 50, gold)
-        rect(c, x, y + 9, 50, 8, gold)
-        for (const s of [-1, 1]) circle(c, x + 25 + s * 6, y - 6, 6, 'transparent', 4, gold)
-      }
-      c.restore()
-    }
-    const length = 1540 / scale
-    rect(c, -length, 113, length * 2, 36, '#382121', 3)
-    rect(c, -length, 113, length * 2, 11, '#e2a459')
-    rect(c, -length, 128, length * 2, 9, wood)
     if (g.phase === 'impact' && g.result?.points) {
       const tilt = Math.min(1, g.elapsed * 4)
       c.translate(0, 113)
@@ -302,18 +310,23 @@ function landscape(c: Brush, g: Game, bg: HTMLImageElement): void {
       c.restore()
     }
   }
-  const b = g.result?.board
-  const live = target(g, g.clock + (g.phase === 'flight' ? g.elapsed : 0))
-  const current = g.phase === 'impact' && b ? b : live
-  board(c, g, current)
-  const wave = Math.sin(g.clock * 3.4)
-  if (effect(g, 0) && g.phase === 'aim' && wave > 0.12) {
-    c.save()
-    c.globalAlpha = 0.33 * wave
-    c.translate(34 * wave, 6)
-    board(c, g, current)
-    c.restore()
-  }
+  const boards = g.phase === 'impact' && g.result
+    ? [g.result.board]
+    : targets(g, g.clock + (g.phase === 'flight' ? g.elapsed : 0))
+  if (event(g) === 2) shelf(c, boards[0])
+  if (boards.length === 2) {
+    // In the overlap show the nearer centre's rings. Neither opaque face
+    // can cover the other bullseye or give away which one scores.
+    const split = (boards[0].x + boards[1].x) / 2
+    for (const [side, b] of boards.entries()) {
+      c.save()
+      c.beginPath()
+      c.rect(side === 0 ? 0 : split, 0, side === 0 ? split : 1440 - split, 810)
+      c.clip()
+      board(c, g, b)
+      c.restore()
+    }
+  } else board(c, g, boards[0])
   const fly = bird(g)
   if (fly >= 0 && fly <= 1) {
     c.save()
@@ -365,24 +378,6 @@ function optics(c: Brush, g: Game): void {
       circle(c, -4, 3, 3, '#ffffffc0')
       c.restore()
     }
-    // Watery eyelids close part way from both edges, leaving the sight usable.
-    for (const side of [1, -1]) {
-      c.save()
-      c.translate(0, side === 1 ? 0 : 810)
-      c.scale(1, side)
-      c.beginPath()
-      c.moveTo(0, 0)
-      for (let x = 0; x <= 1440; x += 12) {
-        c.lineTo(x, wet * (265 - 68 * Math.sin((x * Math.PI) / 1440) + 7 * Math.cos(x / 51 + g.clock * 7)))
-      }
-      c.lineTo(1440, 0)
-      c.fillStyle = '#092349b0'
-      c.fill()
-      c.strokeStyle = '#86ebff'
-      c.lineWidth = 5
-      c.stroke()
-      c.restore()
-    }
     c.restore()
   }
 }
@@ -399,6 +394,15 @@ function crosshair(c: Brush, g: Game, a: Point): void {
   }
   c.save()
   c.translate(a.x, a.y)
+  const { locked, warning } = chill(g)
+  if (locked || warning > 0) {
+    circle(c, 0, 0, 39, locked ? '#6adfff45' : 'transparent', 8, ink)
+    c.beginPath()
+    c.arc(0, 0, 39, -tau / 4, tau * ((locked ? 1 : warning) - 0.25))
+    c.strokeStyle = '#7bedff'
+    c.lineWidth = 5
+    c.stroke()
+  }
   for (const k of [0, 1]) {
     const hue = k ? cream : ink
     circle(c, 0, 0, 20, 'transparent', k ? 2 : 6, hue)
@@ -465,9 +469,11 @@ function hud(c: Brush, g: Game): void {
           ? 'In flight…'
           : tie
             ? shot.distance.toFixed(1) + ' px from centre'
-            : shot.points
-              ? '+' + shot.points + ' points'
-              : 'Miss',
+            : shot.hitDecoy
+              ? 'Wrong target!  0 points'
+              : shot.points
+                ? '+' + shot.points + ' points'
+                : 'Miss',
       720,
       757,
       28,
@@ -509,21 +515,17 @@ function hud(c: Brush, g: Game): void {
       label(c, String([10, 25, 50, 75, 100][i]), 510 + 113 * i, 756, 20)
     }
   }
-  label(
-    c,
-    tears(g) > 0.08 ? 'Watery eyes!' : event(g) === 1 ? 'Gold dot = landing point' : 'Shift   •   Fine aim',
-    1210,
-    756,
-    20,
-    gold,
-  )
+  const { locked, warning } = chill(g)
+  const hint = locked ? 'Frozen! Aim locked' : warning > 0 ? 'Freezing…' :
+    tears(g) > 0.08 ? 'Tears pulling your aim!' : event(g) === 1 ? 'Gold dot = landing point' : 'Shift   •   Fine aim'
+  label(c, hint, 1210, 756, 20, locked || warning ? '#7bedff' : gold)
 }
 /** Draw the shared range with real projectile positions and a zoom on perfect hits. */
 export function paint(c: Brush, g: Game, bg: HTMLImageElement, portraits: Portraits = {}): void {
   c.lineCap = c.lineJoin = 'round'
   const shot = g.result
   const close = g.phase === 'impact' && shot?.points === 100
-  const follow = g.phase === 'flight' && shot && event(g) === 1 && shot.points === 100
+  const follow = g.phase === 'flight' && shot && event(g) === 1 && shot.points === 100 && !effect(g, 0)
   const a = shot?.aim ?? sight(g)
   c.save()
   if (close || follow) {

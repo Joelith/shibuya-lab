@@ -140,7 +140,7 @@ function Solo({ leave, versus }: { leave?: () => void; versus: () => void }): Re
   return <main className={paused ? 'flip resting' : 'flip'}>
     <div className="flipBar">
       {leave && <button className="flipIcon" title="All simulations" aria-label="All simulations" onClick={leave}><LayoutGrid/></button>}
-      <h1>Temple Flip Out<small>{party ? party.names[party.turn] + ' · Turn ' + (party.turn+1) + ' / 2' : 'Sebastian’s temple tour'}</small></h1>
+      <h1>Temple Flip Out<small>{party ? party.names[party.turn] + ' · Turn ' + (party.turn+1) + ' / 2' : 'Player 1 · Temple tour'}</small></h1>
       <div className="tour">
         <button aria-label="Previous temple" disabled={active || !!party} onClick={() => startOver(stop - 1)}><ChevronLeft/></button>
         <div><small>{stop + 1} / {stops.length} · {temple.city}</small>{temple.name} <span lang="ja">{temple.kanji}</span></div>

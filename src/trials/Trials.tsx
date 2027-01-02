@@ -2,8 +2,10 @@ import { PartyFinish, useParty } from '../party/context'
 import { useEffect, useReducer, useRef, useState, type PointerEvent, type ReactElement } from 'react'
 import { ArrowRight, Grid2X2, Music, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react'
 import {
+  chill,
   createGame,
   disciplines,
+  effect,
   effects,
   event,
   rotation,
@@ -12,6 +14,7 @@ import {
   takeAim,
   total,
   trigger,
+  wasabiBlindness,
   type Game,
 } from './game'
 import { portraitUrls } from './reactions'
@@ -102,6 +105,7 @@ export function Trials({ leave }: { leave: () => void }): ReactElement {
         },
   )
   const canvas = useRef<HTMLCanvasElement>(null)
+  const blackout = useRef<HTMLDivElement>(null)
   const wheel = useRef<HTMLDivElement>(null)
   const [, refresh] = useReducer((v: number) => v + 1, 0)
   const held = useRef(new Set<string>())
@@ -172,6 +176,7 @@ export function Trials({ leave }: { leave: () => void }): ReactElement {
         step(game, dt, keys)
         if (wheel.current) wheel.current.style.transform = 'rotate(' + rotation(game) + 'deg)'
         if (ctx && active(game)) paint(ctx, game, art[event(game)], portraits)
+        if (blackout.current) blackout.current.style.opacity = String(wasabiBlindness(game))
         for (const cue of game.sounds.splice(0)) audio.play(cue)
         if (phase !== game.phase) {
           if (game.phase === 'finished') audio.close()
@@ -207,11 +212,8 @@ export function Trials({ leave }: { leave: () => void }): ReactElement {
       x: ((e.clientX - bounds.left) * 1440) / bounds.width,
       y: ((e.clientY - bounds.top) * 810) / bounds.height,
     }
-    if (
-      instant &&
-      (game.effect !== 2 || e.pointerType === 'touch') &&
-      (game.round !== 3 || e.pointerType === 'touch')
-    )
+    // Touch has no hover to pre-aim, but a tap cannot bypass an active freeze.
+    if (instant && (!effect(game, 2) || (e.pointerType === 'touch' && !chill(game).locked)))
       game.aim = { ...pos }
     game.pointer = pos
   }
@@ -262,6 +264,9 @@ export function Trials({ leave }: { leave: () => void }): ReactElement {
           </button>
         )}
       </div>
+      {playing && !paused && effect(game, 3) > 0 && (
+        <div ref={blackout} className="st-blackout" aria-hidden="true" />
+      )}
       {(!playing || paused) && (
         <div className="st-shade">
           <div className="st-tools">

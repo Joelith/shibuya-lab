@@ -1,6 +1,6 @@
 # Japan Lab
 
-Ten Japan-inspired games and simulations in one browser app, built with TypeScript, Three.js, React and Vite. Pick a destination from the illustrated menu. The grid button in the upper left returns to the menu and ends the current simulation. The 3D scenes and the jointed flip animation run locally. Only Shibuya loads Rapier.
+Japan-inspired games and simulations in one browser app, built with TypeScript, Three.js, React and Vite. Pick a destination from the illustrated menu. The grid button in the upper left returns to the menu and ends the current simulation. The 3D scenes and the jointed flip animation run locally. Only Shibuya loads Rapier.
 
 ## Run locally
 
@@ -54,13 +54,31 @@ npm run preview -- --base=/shibuya-lab/
 
 ## Party Mode
 
-Choose **Party Mode** on the Japan Lab menu for a local tournament with 2–8 passengers. Enter names or use the numbered defaults. The train automatically assigns unique animal avatars. Pick a trip length or use **Play all 10 games** for the shortest balanced itinerary that includes the whole collection.
+Choose **Party Mode** on the Japan Lab menu for a local tournament with 2–8 passengers. Enter names or use the numbered defaults. The train automatically assigns unique animal avatars. Pick a trip length or use **Play all games** for the shortest balanced itinerary that includes the whole collection.
 
 Each stop is a round. Pairs take turns at one keyboard. A complete circuit takes one fewer stop than the number of players in an even group. With odd groups it takes one stop per player, with a different passenger resting at each stop. Each pair meets once per circuit. Return circuits swap starting sides. The route is a stylised tour of Japan from Kagoshima to Sapporo.
 
 Win a match for 2 points, draw for 1 or lose for 0. Sky Scrapper gives each player one attempt at the same challenge. Temple Flip Out runs a simultaneous five-temple Flip Chicken match. Torii Tumble is optional when the schedule can give everyone the same number of team games and still leave enough competitive rounds. Both players get 2 points for bringing home 10 or more suitcases, 1 for 1–9 and 0 for none. Most points wins, then most competitive wins. Players still tied share the title.
 
 The game saves the schedule and each completed result in the current browser, including the first attempt of a score chase. Leaving a game early returns to the train to retry that unfinished match. Choose **New party** to set up another trip or clear the saved party.
+
+## Pangers Drift
+
+Take turns driving three-wheel delivery trucks through Osaka Port. Each run lasts 60 seconds by default. Player 1 sets the ghost on South Quay and Player 2 chases it. On Crane Alley, Player 2 sets a new ghost and Player 1 chases it. Each driver’s two scores are added together. Party Mode records the totals as one match, with equal scores earning a draw.
+
+Use **← / →** or **A / D** to steer. Hold one direction for 0.2 seconds to drift. Quick taps let you weave through tight gaps without drifting. Hold **↓** or **S** while steering to tip onto two wheels. The truck accelerates automatically with a default acceleration of 1.5× and a top speed of 250 km/h. Watch for narrowing rails, oil and moving traffic from the opening stretch. Hold the opposite direction for another 0.2 seconds to chain drifts. Slide close to containers for bonuses and release to bank points. Crashing costs the current combo. Once steering returns, you have three seconds of immunity. You can steer and begin a drift during the countdown. Points and combo progress resume when it ends. The last ten seconds of a standard run pay double, and any remaining combo banks at the finish.
+
+Press **Space** to start each run and **Escape** to pause or resume. Tuning sets the same run length, handling and obstacle settings for all four runs.
+
+Outside Party Mode, open **Debug** in the upper right to adjust drift delay, acceleration and top speed while driving. **Retry run** restarts the current driver on the same course with those values. **Reset** restores the three defaults. Closing the panel keeps the settings until you leave Pangers Drift.
+
+## Vending Quake
+
+Two players share one street in Yokohama. Move Player 1 with **A / D** and Player 2 with **← / →**, or hold the on-screen buttons. Catch drinks automatically by sliding underneath them. The nearest palm gets the item, and exact ties alternate. Missed items cost nothing.
+
+Soda earns 10 points, ramune 20 and gold cans 50. Bird poo costs 25 points. Watch the coloured landing rings as the machine speeds up to eight times its opening pace. The higher score wins.
+
+Press **Space** to start or replay and **Escape** to pause or resume. The sliders adjust the round length, bird poo frequency and game speed. Party Mode uses the default 45-second round and the passengers’ names.
 
 ## Tokyo Metro Dash
 
@@ -109,7 +127,15 @@ Use the sliders beside **Start run** to change the duration, gate speed, tower s
 
 Two to four players share the screen. Choose player names, wheel intensity and optional fly-bys. Each person plays three shots in a row, and the starting player rotates each round. Before each turn, spin once to lock in Sake, Sugar Rush, Brain Freeze or Wasabi for all three shots. Select **Take aim** when ready. The ten-second clock runs only during aiming. The same shot number in each round gets a bird fly-by for every player if enabled.
 
-Aim with the mouse, a finger, WASD or the arrow keys. Shift slows keyboard aim. Wasabi clouds your view with tears every 1.6 seconds. Your aim stays steady through it. Escape pauses or resumes. Leaving the window pauses the round.
+Aim with the mouse, a finger, WASD or the arrow keys. Shift slows keyboard aim. Escape pauses or resumes. Leaving the window pauses the round.
+
+With **Sake**, two overlapping targets sway even on normally stationary shots. Each shot randomly assigns the scoring centre to the left or right. At impact, the exact midpoint earns 75 points. Picking a centre can earn 100 or 25–50 points, while the far edge of the decoy can miss entirely.
+
+With **Sugar Rush**, moving targets travel at 1.8× normal speed at 100% wheel intensity. Your sight jitters even on stationary shots. The bow draws faster and projectiles fly faster too.
+
+With **Brain Freeze**, moving targets keep their normal speed while your aim lags. A blue ring fills before your hand locks and shivers. At 100% intensity the lock lasts 0.44 seconds every 1.65 seconds. You can still fire during a freeze.
+
+With **Wasabi**, tears pull the sight down and alternately left and right. Every 1.6 seconds the whole screen turns solid dark blue for 0.56 seconds. The clock and targets keep moving. You can shoot blind or wait for the view to clear. Higher wheel intensity increases the pull and lengthens the Brain Freeze lock.
 
 | Round | Controls | Technique |
 | --- | --- | --- |
@@ -194,7 +220,7 @@ The default match lasts 45 seconds. Choose 10–300 seconds before starting. Pre
 
 Both players start together at Sensō-ji, Kōtoku-in, Kiyomizu-dera, Tōdai-ji and Byōdō-in. Each gets one jump per temple. Both face the same sequence of targets, directions and distractions for each rotation, even if they play at different speeds.
 
-| Move | Sebastian | Malachi |
+| Move | Player 1 | Player 2 |
 | --- | --- | --- |
 | Take off or spin, then extend | Q | Enter |
 | Tuck | Shown WASD key | Shown arrow |
@@ -207,7 +233,7 @@ Press Space to start or advance to the next temple. Escape pauses or resumes. Op
 
 ### Single player
 
-Choose **Single player** to take Sebastian on a single-player temple tour through Sensō-ji in Tokyo, Kiyomizu-dera in Kyoto and Tōdai-ji in Nara. Select a stop using the temple arrows, then choose **Start flip** or press Space.
+Choose **Single player** to play the solo temple tour through Sensō-ji in Tokyo, Kiyomizu-dera in Kyoto and Tōdai-ji in Nara. Select a stop using the temple arrows, then choose **Start flip** or press Space.
 
 The flip slows down for **Takeoff**, **Tuck** and **Landing**. Take off and land with Space or a tap. For the tuck, watch for the random arrow after takeoff. When the second bar moves, press that arrow key or tap its matching button. The marker travels up and back down. Either pass counts. Green is perfect and yellow keeps you in the air. A wrong key, a red hit or missing both passes ends the attempt with a cartoon tumble.
 
@@ -292,6 +318,8 @@ Make a prediction first. Change one setting, restart the run, then compare.
 | `src/torii/` | Co-op steering, tower balance, gate collisions, effects and rendering |
 | `src/trials/` | Tournament rules, wheel, player handoffs, shooting ranges and audio |
 | `src/monkey/` | Shared feeding gallery, controls, round logic, canvas drawing and Kyoto backdrop |
+| `src/drift/` | Port rendering, drift physics, ghost replays and turn scoring |
+| `src/vending/` | Drink trajectories, two-player catches, scoring and street artwork |
 | `src/metro/` | Tokyo network, train timetables, platform views and arrival scoring |
 | `test/` | Behaviour and physics checks using Bun |
 

@@ -21,6 +21,8 @@ function Lane({player:p,side,name,score,play,send}:{
   const live = play && p.state==='flipping' && !p.fall
   const timing = live && a.phase==='timing'
   const waiting = live && a.phase==='moving'
+  const preview = waiting && a.index<2
+  const cue = preview ? (a.index===0 ? arrows.indexOf(a.tuck) : 4) : p.requested
   const hit = a.hits[a.index]
   const obstacle = live && a.distraction
   const keys = labels[side]
@@ -37,6 +39,17 @@ function Lane({player:p,side,name,score,play,send}:{
     <div className="fc-stage">
       <Athlete body={p.body} fall={p.fall} time={a.elapsed}/>
       {live && <Meter value={a.pointer} target={a.target}/>}
+      {(timing || preview) && <div className="fc-cue">
+        {button(cue,preview ? 'Next' : move,timing)}
+        {timing && a.index===1 && <div className="fc-tuck">
+          {[0,1,2,3].filter(i=>i!==cue).map(i=>button(i,''))}
+        </div>}
+      </div>}
+      {choice && <div className="fc-choice">
+        {button(0,'Land +'+points(prize))}
+        {button(3,'Risk '+points(prizes[p.rotation+1]))}
+        <i style={{width:(1-p.elapsed/choiceTime)*100+'%'}}/>
+      </div>}
       {obstacle && (obstacle.kind==='decoy' ?
         <Meter value={1-obstacle.progress} target={decoyTarget(a.target)} decoy/> : <Flyby {...obstacle}/>)}
       {p.finished && <Reaction rank={p.fall ? null : p.flawless ? 'S' : 'A'}/>}
@@ -49,33 +62,16 @@ function Lane({player:p,side,name,score,play,send}:{
           choice ? <strong>Land or risk it? · {Math.ceil(choiceTime-p.elapsed)}s</strong> :
           p.state==='landing' ? <strong>Landing…</strong> : <>
             <small>Flip {p.rotation+1} · {points(prize)} pts</small>
-            {timing ? <strong>{move} <kbd>{keys[p.requested]}</kbd></strong> :
-              <strong className={hit}>{hit}{a.index===0 && <> · Next <kbd>{keys[arrows.indexOf(a.tuck)]}</kbd></>}</strong>}
+            {timing ? <strong>{move} · {a.index+1}/3</strong> : <strong className={hit}>{hit}</strong>}
           </>}
       </div>}
-    </div>
-    <div className="fc-input">
-      {choice ? <>
-        {button(0,'Land +'+points(prize))}
-        {button(3,'Risk '+points(prizes[p.rotation+1]))}
-        <i style={{width:(1-p.elapsed/choiceTime)*100+'%'}}/>
-      </> : p.finished ? <strong>{p.fall ? 'Crashed on flip '+(p.rotation+1)+' · 0 pts' : points(p.points)+' pts banked · '+(p.rotation+1)+(p.rotation?' flips':' flip')}</strong> :
-        !play ? <strong>{name} · {keys[4]} + {side?'arrows':'WASD'}</strong> :
-        p.fall ? <strong>Lost this attempt</strong> : p.state==='landing' ? <strong>Coming down…</strong> :
-        waiting ? <strong>{a.index===2 ? 'Finishing the flip…' : 'Next · '+moves[a.index+1]}</strong> :
-        <>
-          <span>{a.index+1} / 3</span>
-          {a.index===1 ? <div className="fc-tuck">{[0,1,2,3].map(i=>
-            <div key={i} className={p.requested===i?'fc-request':''}>{button(i,'',timing)}</div>)}</div> :
-            button(4,move,timing)}
-        </>}
     </div>
   </section>
 }
 
 export function Chicken({leave,solo}:{leave?:()=>void;solo:()=>void}) {
   const party=useParty()
-  const names=party?.names ?? ['Sebastian','Malachi']
+  const names=party?.names ?? ['Player 1','Player 2']
   const [settings,change]=useState(defaults)
   const [match,setMatch]=useState(()=>new ChickenMatch(settings,party?.seed))
   const [paused,setPaused]=useState(false)

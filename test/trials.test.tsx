@@ -1,8 +1,9 @@
-import { test, expect } from 'bun:test'
+import { test, expect, spyOn } from 'bun:test'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Trials } from '../src/trials/Trials'
 import { backing, cue, TrialsAudio } from '../src/trials/audio'
 import {
+  chill,
   createGame,
   event,
   spin,
@@ -15,8 +16,10 @@ import {
   reactionEntrance,
   reactionFade,
   tears,
+  wasabiBlindness,
   takeAim,
   target,
+  targets,
   trigger,
   landing,
   sight,
@@ -182,7 +185,104 @@ test('a shared fly-by slot, and aim and timing handicaps', () => {
   expect(target(g).x).not.toEqual(fast.x)
   expect(createGame(['A', 'B'], 1, false).distraction).toEqual([-1, -1, -1])
 })
-test('Wasabi comes in waves, with no kick, Shift control or change to scoring', () => {
+test('Sake picks one secret side per shot without changing either path', () => {
+  const g = createGame(['A', 'B'], 1, false)
+  g.phase = 'ready'
+  g.effect = 0
+  const roll = spyOn(Math, 'random').mockReturnValueOnce(0.8).mockReturnValueOnce(0.2)
+  try {
+    takeAim(g)
+    expect(g.realSide).toBe(0)
+    const pair = targets(g)
+    expect(target(g)).toEqual(pair[0])
+    expect(targets({ ...g, realSide: 1 })).toEqual(pair)
+    trigger(g, true)
+    expect(g.result?.board).toEqual(targets(g, g.result!.flight)[0])
+    expect(roll).toHaveBeenCalledTimes(1)
+    wait(g, reactionTime + 0.3)
+    expect(g.shot).toBe(1)
+    expect(g.realSide).toBe(1)
+    expect(target(g)).toEqual(targets(g)[1])
+    expect(roll).toHaveBeenCalledTimes(2)
+  } finally {
+    roll.mockRestore()
+  }
+})
+test('Sake twins sway even on stationary shots and overlap without hiding either bullseye', () => {
+  const g = createGame(['A', 'B'], 1.5, false)
+  g.effect = 0
+  for (g.round = 0; g.round <= 3; g.round++) {
+    for (g.shot = 0; g.shot < (g.round === 3 ? 1 : 3); g.shot++) {
+      const pair = targets(g, 0)
+      expect(pair).toHaveLength(2)
+      for (const side of [0, 1]) expect(targets(g, 0.4)[side]).not.toEqual(pair[side])
+      for (let frame = 0; frame <= 100; frame++) {
+        const [a, b] = targets(g, frame / 10)
+        expect(a.radius).toBe(b!.radius)
+        expect(a.x - a.radius).toBeGreaterThan(0)
+        expect(b!.x + b!.radius).toBeLessThan(1440)
+        expect(b!.y).toBe(a.y)
+        const gap = (b!.x - a.x) / a.radius
+        expect(gap).toBeGreaterThan(0.4)
+        expect([25, 50]).toContain(points(gap))
+        expect(points(gap / 2)).toBe(75)
+      }
+    }
+  }
+})
+test('Sake scores the overlap against the real centre and only flags the exposed decoy edge as wrong', () => {
+  for (const round of [0, 1, 2]) for (const real of [0, 1] as const) for (const aim of ['real','middle','decoy','edge']) {
+    const g = createGame(['A', 'B'], 1, false)
+    g.round = round
+    start(g)
+    g.effect = 0
+    g.realSide = real
+    if (round === 1) {
+      trigger(g, true)
+      wait(g, 1.1)
+    }
+    const pair = targets(g, g.clock + [0.19, 0.42, 0.105][round])
+    const centre = pair[real]!
+    const decoy = pair[1 - real]
+    const x = aim === 'real' ? centre.x : aim === 'middle' ? (centre.x + decoy.x) / 2 :
+      aim === 'edge' ? decoy.x + (real ? -1 : 1) * decoy.radius * 0.9 : decoy.x
+    const hit = landing(g)
+    g.aim = { x: x + g.aim.x - hit.x, y: centre.y + g.aim.y - hit.y }
+    trigger(g, round !== 1)
+    expect(g.result?.hitDecoy).toBe(aim === 'edge')
+    wait(g, 0.5)
+    if (aim === 'decoy') expect([25, 50]).toContain(total(g, 0))
+    else expect(total(g, 0)).toBe(aim === 'real' ? 100 : aim === 'middle' ? 75 : 0)
+  }
+})
+test('Sugar Rush accelerates moving targets and shakes the sight even on stationary shots', () => {
+  const g = createGame(['A', 'B'], 1, false)
+  g.effect = 1
+  expect(targets(g)).toHaveLength(1)
+  expect(Math.abs(sight(g).y - g.aim.y)).toBeGreaterThan(10)
+  g.shot = 1
+  expect(target(g, 0.5)).toEqual(target({ ...g, effect: -1 }, 0.9))
+})
+test('Wasabi fully obscures the range at each crest and clears on release, even at low intensity', () => {
+  for (const strength of [0.5, 1, 1.5]) {
+    const g = createGame(['A', 'B'], strength, false)
+    g.phase = 'ready'
+    g.effect = 3
+    takeAim(g)
+    for (const start of [0, 1.6, 3.2]) {
+      for (const [offset, alpha] of [[0, 0], [0.5, 1], [0.8, 1], [1, 1], [1.4, 0]]) {
+        g.clock = start + offset
+        expect(wasabiBlindness(g)).toBe(alpha)
+      }
+    }
+    g.clock = 0.8
+    expect(wasabiBlindness({ ...g, effect: 2 })).toBe(0)
+    expect(wasabiBlindness({ ...g, effect: -1, round: 3 })).toBe(1)
+    trigger(g, true)
+    expect(wasabiBlindness(g)).toBe(0)
+  }
+})
+test('Wasabi pulls the sight in alternating waves and leaves clear shooting gaps', () => {
   const g = createGame(['A', 'B'], 1, false)
   start(g)
   g.effect = 3
@@ -191,14 +291,64 @@ test('Wasabi comes in waves, with no kick, Shift control or change to scoring', 
   expect(tears(g)).toBe(0)
   wait(g, 0.8, new Set(['ShiftLeft']))
   expect(tears(g)).toBeCloseTo(1)
-  expect(sight(g)).toEqual(g.aim)
+  expect(sight(g).x).toBeGreaterThan(x + 50)
+  expect(sight(g).y).toBeGreaterThan(y + 25)
   wait(g, 0.8)
   expect(tears(g)).toBe(0)
+  expect(sight(g)).toEqual(g.aim)
   wait(g, 0.8)
   expect(tears(g)).toBeCloseTo(1)
-  expect(sight(g)).toEqual(g.aim)
+  const pulled = sight(g)
+  expect(pulled.x).toBeLessThan(x - 50)
   trigger(g, true)
-  expect(g.result?.points).toBe(100)
+  expect(g.result?.hit).toEqual(pulled)
+  expect(g.result?.points).toBeLessThan(100)
+})
+test('Brain freeze warns, locks both aim inputs, then thaws while the target moves at full speed', () => {
+  const g = createGame(['A', 'B'], 1, false)
+  start(g)
+  g.round = 2
+  g.effect = 2
+  g.pointer = { x: 1050, y: 400 }
+  wait(g, 0.55)
+  expect(chill(g).warning).toBeGreaterThan(0)
+  expect(chill(g).locked).toBe(false)
+  expect(g.aim.x).toBeLessThan(1030)
+  wait(g, 0.2)
+  const before = { ...g.aim }
+  const board = target(g)
+  wait(g, 0.2)
+  expect(g.aim).toEqual(before)
+  expect(sight(g)).not.toEqual(before)
+  const left = new Set(['KeyA'])
+  wait(g, 0.2, left)
+  expect(chill(g).locked).toBe(true)
+  expect(g.aim).toEqual(before)
+  expect(target(g).x).not.toBe(board.x)
+  expect(target(g)).toEqual(target({ ...g, effect: -1 }))
+  wait(g, 0.3, left)
+  expect(chill(g).locked).toBe(false)
+  expect(g.aim.x).toBeLessThan(before.x)
+  expect(sight(g)).toEqual(g.aim)
+})
+test('wheel intensity scales both handicaps and the gold dot still predicts the arrow', () => {
+  for (const effect of [2, 3]) {
+    const offsets = [0.5, 1, 1.5].map(strength => {
+      const g = createGame(['A', 'B'], strength, false)
+      g.round = 1
+      start(g)
+      g.effect = effect
+      trigger(g, true)
+      wait(g, 0.85)
+      const dot = landing(g)
+      const offset = Math.hypot(sight(g).x - g.aim.x, sight(g).y - g.aim.y)
+      trigger(g, false)
+      expect(g.result?.hit).toEqual(dot)
+      return offset
+    })
+    expect(offsets[0]).toBeLessThan(offsets[1])
+    expect(offsets[1]).toBeLessThan(offsets[2])
+  }
 })
 test('reactions have two full seconds between entrance and fade', () => {
   expect(reactionTime - reactionDelay - reactionEntrance - reactionFade).toBeCloseTo(2)

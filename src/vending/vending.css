@@ -1,0 +1,104 @@
+.vq-game {
+  --gold:#ffcb3e; --ink:#12132c; --paper:#fffaf1;
+  background:var(--ink); isolation:isolate; display:flex; flex-direction:column;
+  font-family:"Helvetica Neue",Arial,sans-serif; color:var(--paper);
+  user-select:none; -webkit-user-select:none;
+}
+.vq-team0 { --team:#eb344a }
+.vq-team1 { --team:#216ff0 }
+.vq-game button { background:#ffffff17; border:1px solid #ffffff32; touch-action:manipulation; flex:none }
+.vq-game button:hover,.vq-game button[aria-expanded=true] { background:#ffffff39 }
+.vq-game .lucide { height:1.2em; width:1.2em }
+.vq-bar,.vq-player,.vq-actions,.vq-kicker,.vq-roster>div,.vq-game kbd { display:flex; align-items:center }
+.vq-bar { gap:.55em; padding:.6em .9em; z-index:2; font-size:clamp(12px,min(1.36vw,2.3vh),24px) }
+.vq-bar>b { margin-right:auto; font-size:.8em; letter-spacing:.14em; text-shadow:0 1px 6px #000 }
+.vq-bar button { font-size:inherit; height:2.5em; width:2.5em }
+.vq-player { background:linear-gradient(105deg, var(--team),color-mix(in srgb,var(--team) 55%,#130e31)); border-radius:.65em; padding:.36em .7em; gap:.5em; flex:1; min-width:0 }
+.vq-player.vq-team1 { order:1; flex-direction:row-reverse; background:linear-gradient(-105deg, var(--team),color-mix(in srgb,var(--team) 55%,#130e31)) }
+.vq-play .vq-bar>button[aria-label="Pause"],.vq-play .vq-bar>button:last-child { order:2 }
+.vq-player b { font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.vq-player strong { font-weight:900; margin-left:auto; font-size:1.9em }
+.vq-team1 strong { margin:0 auto 0 0 }
+.vq-keys { display:flex; gap:.32em }
+.vq-player button { width:2.25em; height:2em; border-radius:.4em; font-weight:900; touch-action:none }
+.vq-player button.vq-held { color:var(--ink); background:white }
+.vq-time { text-align:center; min-width:7em; line-height:1.1 }
+.vq-time strong { display:block; font-size:1.85em; letter-spacing:-.04em }
+.vq-time span { color:var(--gold); font-size:.73em; font-weight:900; letter-spacing:.09em }
+.vq-rush strong { color:#ff6474 }
+.vq-street { position:relative; overflow:hidden; width:min(100%,195dvh); flex:1; max-height:82vw; margin:auto; background:#100b2c }
+.vq-backdrop,.vq-street svg { position:absolute; inset:0; width:100%; height:100% }
+.vq-backdrop { background:linear-gradient(#160c3138,#11092f63),url('./street.webp') center/100% 100%; inset:-1.5%; width:103%; height:103% }
+@media (prefers-reduced-motion:reduce) {
+  .vq-backdrop { transform:none!important }
+}
+.vq-overlay { position:absolute; inset:0; overflow:auto; display:flex; background:#0b0b22bb; padding:65px 20px 24px }
+.vq-ready .vq-overlay {
+  background:linear-gradient(90deg,transparent 24%,#12132c45 48%,var(--ink) 75%),
+    linear-gradient(180deg,#08092490,transparent 18%),url('../covers/vending.webp') 80% center/cover;
+}
+.vq-ready .vq-street { visibility:hidden }
+.vq-game:not(.vq-play) .vq-bar { position:absolute; top:0; width:100%; pointer-events:none }
+.vq-game:not(.vq-play) .vq-bar button { background:#11142dda; pointer-events:auto }
+.vq-card { width:min(100%,490px); margin:auto; padding:clamp(20px,3.5vh,34px); background:#161733f7; border:1px solid #efe9ff40; border-radius:24px; box-shadow:0 14px 65px #08071b70 }
+.vq-ready .vq-card { margin-right:5vw }
+.vq-kicker { color:var(--gold); font-size:12px; font-weight:900; gap:12px; letter-spacing:.16em }
+.vq-kicker i { width:34px; border-top:2px solid currentColor }
+.vq-card h1 { margin:.22em 0 0; font-size:clamp(32px,4.1vw,54px); font-weight:1000; font-style:italic; letter-spacing:-.055em; line-height:1; overflow-wrap:anywhere }
+.vq-card em { color:var(--gold) }
+.vq-card p { line-height:1.48; color:#e2e1ef; margin:14px 0 0; font-size:16px }
+.vq-guide { display:grid; grid-template-columns:repeat(4,1fr); background:#090c22; border-radius:15px; margin:20px 0; padding:12px 0 }
+.vq-guide>div { display:grid; justify-items:center; gap:4px }
+.vq-guide>div+div { border-left:1px solid #ffffff1f }
+.vq-guide svg { width:clamp(44px,8vh,66px) }
+.vq-guide span { font-size:13px; font-weight:bold }
+.vq-guide strong { font-size:21px; font-weight:900 }
+.vq-roster { display:grid; gap:8px; grid-template-columns:1fr 1fr }
+.vq-roster>div { border-radius:12px; gap:6px; padding:12px; background:var(--team); min-width:0 }
+.vq-roster b { margin-right:auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.vq-game kbd { justify-content:center; min-width:2em; height:2em; padding:0 .4em; border-radius:6px; font:bold 14px Arial; background:var(--paper); color:var(--ink); box-shadow:0 3px 0 #11143375 }
+.vq-over .vq-roster>div { flex-direction:column }
+.vq-over .vq-roster b,.vq-over .vq-roster strong { margin:0; max-width:100% }
+.vq-over .vq-roster strong { font-size:34px; font-weight:900 }
+.vq-roster span { font-size:13px }
+.vq-actions { margin-top:20px; gap:10px }
+.vq-actions button { width:54px; height:54px; border-radius:12px; font-size:18px }
+.vq-actions .vq-start { gap:12px; flex:1; background:var(--gold); color:var(--ink); font-weight:850 }
+.vq-actions .vq-start:hover { background:#ffdc79 }
+.vq-start kbd { background:#15163119; font-size:12px; box-shadow:none }
+.vq-settings { margin-top:20px }
+.vq-settings button { width:auto; gap:6px; padding:0 12px }
+@media(max-width:920px) {
+  .vq-ready .vq-card { margin:auto }
+  .vq-ready .vq-overlay { background-position:center }
+  .vq-bar { gap:4px; padding:6px }
+  .vq-player { gap:3px }
+}
+@media(max-width:680px) {
+  .vq-bar { flex-wrap:wrap; justify-content:center }
+  .vq-player { flex-basis:43%; order:1; font-size:13px }
+  .vq-play .vq-bar>button[aria-label="Pause"],.vq-play .vq-bar>button:last-child { order:0 }
+  .vq-time { flex:1 0 calc(100% - 110px) }
+  .vq-street { max-height:104vw }
+  .vq-overlay { padding:48px 10px 14px }
+  .vq-card { padding:16px }
+  .vq-card p { font-size:14px }
+  .vq-roster>div { padding:9px; font-size:13px }
+  .vq-game kbd { font-size:12px }
+  .vq-roster span { font-size:11px }
+  .vq-actions button { height:46px }
+  .vq-guide { margin:14px 0 }
+}
+@media(max-height:620px) and (orientation:landscape) {
+  .vq-game:not(.vq-play) .vq-bar>b { visibility:hidden }
+  .vq-ready .vq-card { margin:auto }
+  .vq-overlay { padding:10px 50px }
+  .vq-card { width:min(100%,620px); padding:14px 22px }
+  .vq-card p,.vq-actions { margin-top:8px }
+  .vq-card p { font-size:14px }
+  .vq-actions button { height:40px }
+  .vq-guide { padding:6px 0; margin:8px 0 }
+  .vq-guide svg { width:40px }
+  .vq-roster>div { padding:7px }
+  .vq-card h1 { font-size:30px }
+}

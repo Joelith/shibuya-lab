@@ -25,25 +25,25 @@ export const effects = [
     name: 'Sake',
     icon: '🍶',
     colour: '#355bac',
-    tip: 'Your aim sways and your vision doubles. The scoring rings grow to help.',
+    tip: 'Seeing double? Only one centre scores. Aim between them for a safer hit or pick a side for the bullseye.',
   },
   {
     name: 'Sugar rush',
     icon: '🍬',
     colour: '#c83d54',
-    tip: 'Shaky hands and faster targets. You draw and shoot faster too.',
+    tip: 'Your sight jitters and moving targets race past. Lead your shot and time the wobble.',
   },
   {
     name: 'Brain freeze',
     icon: '🍦',
     colour: '#137e95',
-    tip: 'Aim and targets slow down. Watch for a sudden shiver.',
+    tip: 'Targets keep moving at full speed. Your aim lags, locks up and shivers. Watch the blue ring fill before each freeze.',
   },
   {
     name: 'Wasabi',
     icon: '🌶️',
     colour: '#357140',
-    tip: 'Your eyes water every 1.6 seconds. Shoot through the tears or wait for your view to clear.',
+    tip: 'Tears pull your aim and briefly turn the whole screen dark blue. Time your shot between waves.',
   },
 ] as const
 /** Aim, target and impact positions use the same 1440 × 810 coordinates. */
@@ -61,6 +61,7 @@ interface Shot {
   board: Board
   distance: number
   points: number
+  hitDecoy: boolean
   timeout: boolean
 }
 type Phase = 'wheel' | 'spin' | 'ready' | 'aim' | 'flight' | 'impact' | 'finished'
@@ -77,6 +78,7 @@ export interface Game {
   clock: number
   time: number
   effect: number
+  realSide: 0 | 1
   intensity: number
   distraction: number[]
   aim: Point
@@ -118,6 +120,7 @@ export function createGame(names: string[], intensity = 1, distractions = true):
     clock: 0,
     time: 0,
     effect: -1,
+    realSide: 0,
     intensity,
     distraction: disciplines.map(() => (distractions ? Math.floor(Math.random() * 3) : -1)),
     aim: { x: 720, y: 525 },
@@ -155,6 +158,8 @@ export function takeAim(g: Game): void {
   g.clock = 0
   g.elapsed = 0
   g.result = undefined
+  // Pick once per shot. Neither the animation nor the release can reroll it.
+  g.realSide = effect(g, 0) && Math.random() < 0.5 ? 1 : 0
   g.draw = -1
   g.pointer = undefined
   g.aim = { x: 720, y: 545 }
@@ -163,20 +168,36 @@ export function takeAim(g: Game): void {
 export function effect(g: Game, id: number): number {
   return g.round === 3 || g.effect === id ? g.intensity : 0
 }
-/** Wasabi briefly clouds vision without moving the reticle or changing the shot. */
+/** The warning ring, input lock and shiver follow one cycle, shared by all players. */
+export function chill(g: Game) {
+  const ice = effect(g, 2)
+  const phase = (g.clock + g.shot * 0.13) % 1.65
+  const onset = 0.74
+  const thaw = onset + 0.44 * ice
+  const locked = ice > 0 && phase >= onset && phase < thaw
+  const warning = ice && phase < onset ? range(1 - (onset - phase) / 0.32, 0, 1) : 0
+  const shiver = ice * range(Math.min((phase - onset + 0.12) / 0.12, (thaw + 0.22 - phase) / 0.22), 0, 1)
+  return { locked, warning, shiver }
+}
+function tearWave(g: Game): number {
+  const phase = (g.clock + 0.06 * g.shot) % 1.6
+  const level = range(Math.min(phase - 0.08, 1.44 - phase) / 0.4, 0, 1)
+  return level * level * (3 - 2 * level)
+}
 export function tears(g: Game): number {
-  const phase = (g.clock + 0.09 * g.shot) % 1.6
-  // Fast onset, a short crest and a clear gap before the next wave.
-  const level = range(Math.min(phase - 0.25, 1.39 - phase) / 0.43, 0, 1)
-  return effect(g, 3) * level * level * (3 - 2 * level)
+  return effect(g, 3) * tearWave(g)
+}
+/** Even at low intensity the crest is fully opaque. Keep the water cue before it. */
+export function wasabiBlindness(g: Game): number {
+  if (g.phase !== 'aim' || !effect(g, 3)) return 0
+  return Math.max(0, 2 * tearWave(g) - 1)
 }
 /** Schedule a single fly-by, always at the same point in each player's turn. */
 export function bird(g: Game): number {
   return g.distraction[g.round] === g.shot ? (g.clock - 0.62) / 1.5 : -1
 }
-/** The target's position at a given time, used both to draw and to judge the impact. */
-export function target(g: Game, time = g.clock): Board {
-  const speed = (1 + 0.6 * effect(g, 1)) / (1 + 0.45 * effect(g, 2))
+function baseTarget(g: Game, time: number): Board {
+  const speed = 1 + 0.8 * effect(g, 1)
   const t = time * speed
   const scale = 1 + effect(g, 0) * 0.12
   if (g.round === 3) return { x: 720, y: 402, radius: 54 * scale }
@@ -189,6 +210,29 @@ export function target(g: Game, time = g.clock): Board {
   }
   const x = 720 + 390 * Math.sin(t * (1.14 + g.shot * 0.47) + g.shot * 2 + 0.65)
   return { x, y: [445, 334, 470][g.shot], radius: [96, 87, 79][g.shot] * scale }
+}
+/** Draw in left-to-right order regardless of which twin scores. */
+export function targets(g: Game, time = g.clock): [Board] | [Board, Board] {
+  const base = baseTarget(g, time)
+  const sake = effect(g, 0)
+  if (!sake) return [base]
+  const { radius } = base
+  const t = time * (1.3 + 0.7 * sake) + g.shot * 2
+  const gun = event(g) === 2
+  // The centres drift 0.50–0.74 radii apart. Both gold rings stay visible,
+  // and the false centre falls in the real board's 25- or 50-point ring.
+  const centre = gun ? 720 + (base.x - 720) * 0.8 : base.x + 37 * sake * Math.sin(t)
+  const spread = radius * (0.31 + 0.06 * Math.cos(1.4 * t))
+  const y = base.y + (gun ? 0 : 20 * sake * Math.sin(1.3 * t))
+  return [
+    { x: centre - spread, y, radius },
+    { x: centre + spread, y, radius },
+  ]
+}
+/** Use the same trajectories for the drawn targets and the scoring board. */
+export function target(g: Game, time = g.clock): Board {
+  const boards = targets(g, time)
+  return boards[g.realSide] ?? boards[0]
 }
 /** Draw strength and wind are fixed at the instant of release. */
 export function power(g: Game): number {
@@ -203,12 +247,15 @@ export function sight(g: Game): Point {
   const t = g.clock
   const sake = effect(g, 0),
     sugar = effect(g, 1),
-    ice = effect(g, 2)
-  const shiver = ice * Math.max(0, Math.sin(t * 3.2 - 1.3)) ** 5
+    wet = tears(g)
+  const { shiver } = chill(g)
   const strain = event(g) === 1 ? range((g.draw - 1.45) * 16, 0, 36) : 0
-  const twitch = 10 * sugar + 32 * shiver + strain
-  const x = g.aim.x + sake * (43 * Math.sin(2.7 * t) + 19 * Math.sin(t * 5.2)) + twitch * Math.sin(t * 41)
-  const y = g.aim.y + sake * 31 * Math.cos(t * 3.3) + twitch * Math.cos(t * 52)
+  const twitch = 16 * sugar + 45 * shiver + strain
+  const pull = t * Math.PI / 1.6 + g.shot * Math.PI
+  const x = g.aim.x + sake * (43 * Math.sin(2.7 * t) + 19 * Math.sin(t * 5.2)) +
+    twitch * Math.sin(t * (41 + 6 * sugar)) + wet * 59 * Math.sin(pull)
+  const y = g.aim.y + sake * 31 * Math.cos(t * 3.3) + twitch * Math.cos(t * (52 + 7 * sugar)) +
+    wet * (39 + 14 * Math.sin(t * 9))
   return { x: range(x, 8, 1432), y: range(y, 8, 802) }
 }
 /** Estimate the point of impact with the current draw. */
@@ -227,9 +274,13 @@ function fire(g: Game, timeout = false): void {
   const flight = timeout ? 0 : [0.19, 0.42 + 0.28 * (1 - power(g)), 0.105][weapon] / (1 + effect(g, 1) * 0.35)
   const aim = sight(g)
   const hit = landing(g, aim)
-  const board = target(g, g.clock + flight)
+  const boards = targets(g, g.clock + flight)
+  const board = boards[g.realSide] ?? boards[0]
+  const decoy = boards[1 - g.realSide]
   const distance = timeout ? Infinity : Math.hypot(board.x - hit.x, board.y - hit.y)
-  g.result = { aim, hit, flight, board, distance, points: points(distance / board.radius), timeout }
+  const hitDecoy = !timeout && distance > board.radius && boards.length === 2 &&
+    Math.hypot(decoy.x - hit.x, decoy.y - hit.y) <= decoy.radius
+  g.result = { aim, hit, flight, board, distance, points: points(distance / board.radius), hitDecoy, timeout }
   g.phase = 'flight'
   g.elapsed = 0
   if (!timeout) g.sounds.push((['star', 'bow', 'pop'] as const)[weapon])
@@ -295,13 +346,14 @@ function move(g: Game, dt: number, held: Set<string>): void {
   const y = key('KeyS', 'ArrowDown') - key('KeyW', 'ArrowUp')
   if (x || y) g.pointer = undefined
   const precision = held.has('ShiftLeft') || held.has('ShiftRight')
-  const speed = (1 + 0.35 * effect(g, 1)) / (1 + 0.65 * effect(g, 2))
-  const frozen = effect(g, 2) > 0 && Math.sin(g.clock * 3.2 - 1.3) > 0.975
-  if (g.pointer && !frozen) {
-    const fraction = 1 - Math.exp(-dt * (effect(g, 2) ? 9 : 60) * speed)
+  const ice = effect(g, 2)
+  const speed = (1 + 0.35 * effect(g, 1)) / (1 + 0.85 * ice)
+  const { locked } = chill(g)
+  if (g.pointer && !locked) {
+    const fraction = 1 - Math.exp(-dt * (ice ? 7 : 60) * speed)
     g.aim.x += (g.pointer.x - g.aim.x) * fraction
     g.aim.y += (g.pointer.y - g.aim.y) * fraction
-  } else if (!frozen) {
+  } else if (!locked) {
     const step = ((precision ? 165 : 555) * dt * speed) / Math.max(1, Math.hypot(x, y))
     g.aim.x = range(g.aim.x + x * step, 20, 1420)
     g.aim.y = range(g.aim.y + y * step, 95, 680)

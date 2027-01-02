@@ -57,6 +57,13 @@
   width: 5%;
   height: 8%;
 }
+.st-blackout {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: #092349;
+  opacity: 0;
+}
 .st-shade {
   position: absolute;
   inset: 0;

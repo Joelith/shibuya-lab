@@ -14,8 +14,10 @@ const Trials = lazy(() => import('./trials/Trials').then(module => ({ default: m
 const Torii = lazy(() => import('./torii/Torii').then(module => ({ default: module.Torii })))
 const Topple = lazy(() => import('./topple/Topple').then(module => ({ default: module.Topple })))
 const Metro = lazy(() => import('./metro/Metro').then(module => ({ default: module.Metro })))
+const Vending = lazy(() => import('./vending/Vending').then(module => ({ default: module.Vending })))
+const Drift = lazy(() => import('./drift/Drift').then(module => ({ default: module.Drift })))
 const Party = lazy(() => import('./party/Party'))
-const simulations = { shibuya: Kaiju, nara: Nara, flip: Flip, sushi: Sushi, curry: Curry, monkey: Monkey, trials: Trials, torii: Torii, topple: Topple, metro: Metro }
+const simulations = { shibuya: Kaiju, nara: Nara, flip: Flip, sushi: Sushi, curry: Curry, monkey: Monkey, trials: Trials, torii: Torii, topple: Topple, metro: Metro, vending: Vending, drift: Drift }
 const experiments = [
   {
     id: 'shibuya', title: 'Kaiju Crossing', location: 'Tokyo', japanese: '東京',
@@ -77,6 +79,18 @@ const experiments = [
     description: 'Switch lines and race your rival to the next station before time runs out.',
     mode: '2 players', icon: Users,
   },
+  {
+    id: 'vending', title: 'Vending Quake', location: 'Yokohama', japanese: '横浜',
+    image: new URL('./covers/vending.webp', import.meta.url).href,
+    description: 'Catch flying drinks and dodge bird poo as a vending machine shakes itself empty.',
+    mode: '2 players', icon: Users,
+  },
+  {
+    id: 'drift', title: 'Pangers Drift', location: 'Osaka', japanese: '大阪',
+    image: new URL('./covers/drift.webp', import.meta.url).href,
+    description: 'Slide three-wheel trucks through Osaka Port and chase your rival’s ghost.',
+    mode: '2 players', icon: Users,
+  },
 ] as const
 
 type Screen = '' | 'party' | keyof typeof simulations
@@ -120,6 +134,7 @@ function Menu({ select }: { select: (id: Screen) => void }): ReactElement {
           </button>
         )}
       </div>
+      <footer className="menu-copyright">© 2027 Jobalakai Enterprises</footer>
     </div>
   </main>
 }

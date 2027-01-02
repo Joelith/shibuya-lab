@@ -1,4 +1,4 @@
-export const duels = ['shibuya', 'nara', 'sushi', 'curry', 'monkey', 'trials', 'flip', 'topple', 'metro'] as const
+export const duels = ['shibuya', 'nara', 'sushi', 'curry', 'monkey', 'trials', 'flip', 'topple', 'metro', 'vending', 'drift'] as const
 export type GameId = typeof duels[number] | 'torii'
 export type Side = 0 | 1
 export type Pair<T> = [T, T]

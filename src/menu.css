@@ -32,7 +32,17 @@
 .fullscreen { width: auto; gap: 9px; padding: 0 13px; border: 1px solid #18223840; border-radius: 8px; font-size: 13px }
 .fullscreen:hover { background: #1822380c }
 .fullscreen svg { max-width: 16px }
-.selection { width: min(90%, 1360px); margin: clamp(30px, 6.5vh, 84px) auto 52px }
+.selection { width: min(90%, 1360px); margin: clamp(30px, 6.5vh, 84px) auto 0 }
+.menu-copyright {
+  display: block;
+  transform: none;
+  margin-top: 32px;
+  border-top: 1px solid #18223825;
+  padding: 20px 0 24px;
+  text-align: center;
+  font-size: 13px;
+  color: #535967;
+}
 .selection h1 { gap: 20px; font-size: clamp(34px, 3.5vw, 52px); letter-spacing: -.055em; margin-bottom: clamp(22px, 3.7vh, 44px); font-weight: 750 }
 .selection h1 span { color: var(--red); font-size: 14px; letter-spacing: .12em; align-self: end; margin-bottom: .53em }
 .posters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 30px) }

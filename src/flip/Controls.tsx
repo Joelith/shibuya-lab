@@ -6,7 +6,7 @@ import { arrows, defaults, type Difficulty, type Direction } from './attempt'
 const fields = [
   ['barTime', 'Bar time', Clock3, .5, 2, .1, '×', 'Higher values give you longer to hit the green zone on each pass.'],
   ['between', 'Time between bars', Hourglass, .5, 2, .1, '×', 'Increase the time from a successful press to the next timing bar.'],
-  ['gravity', 'Gravity', ArrowDownToLine, .5, 2, .1, 'g', 'Lower gravity keeps Sebastian airborne longer. Higher gravity speeds up the flip and falls.'],
+  ['gravity', 'Gravity', ArrowDownToLine, .5, 2, .1, 'g', 'Lower gravity keeps you airborne longer. Higher gravity speeds up the flip and falls.'],
   ['speed', 'Game speed', Gauge, .5, 1.5, .1, '×', 'Speed up or slow down everything, including the bars and distractions.'],
   ['distractions', 'Distractions', Bird, 0, 3, 1, '', 'How many moves have a distraction. The timer keeps going while the view is blocked. Zero turns them off.'],
 ] as const

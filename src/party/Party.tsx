@@ -21,7 +21,9 @@ const rules: Record<GameId, string> = {
   trials: 'Take turns with the mouse. Highest total wins, with a shoot-off for ties.',
   torii: 'P1 uses A/D and P2 uses ←/→. Deliver 1–9 bags for 1 point each or 10+ for 2 each.',
   flip: 'Flip Chicken · P1 uses Q and WASD. P2 uses Enter and arrows. Land or risk another rotation at each of five temples.',
+  drift: 'Take turns. Hold ← or → for 0.2 seconds to drift. Release to bank. Chase the first driver’s ghost, then swap order for round two. Highest combined score wins.',
   metro: 'P1 uses A/S/D and P2 uses ←/↓/→ to switch lines, reverse and board. Reach the most destinations in 90 seconds.',
+  vending: 'Move with A/D (P1) or ←/→ (P2). Catch drinks automatically, dodge bird poo and score the most points in 45 seconds.',
   topple: 'One push each from the edge. The observation tower is worth 1,000. Highest score wins.',
 }
 
@@ -112,7 +114,7 @@ function Ticket({match, game, players, result, current, first, launch}: {
   const format = (v:number) => (game.id==='nara'?v.toFixed(2):v)+unit
   return <div className={'pt-ticket'+(current?' pt-now':'')}>
     <div className="pt-pair"><img src={game.image} alt=""/>
-      <div><small>{game.title} · {coop?'Co-op':solo(game.id,first)?'Score chase':game.id==='trials'?'Pass & play':'Versus'}</small>
+      <div><small>{game.title} · {coop?'Co-op':solo(game.id,first)?'Score chase':(game.id==='trials'||game.id==='drift')?'Pass & play':'Versus'}</small>
         <strong>{a.avatar} {a.name} <i>{coop?'+':'vs'}</i> {b.avatar} {b.name}</strong></div>
     </div>
     {result && <div className="pt-outcome">{coop ? result.scores[0]+' bags' : result.scores.map(format).join(' – ')}
